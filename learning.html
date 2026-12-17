@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="learning">
+<main>
+
+  <div class="eyebrow">Part IX · Motivation &amp; learning</div>
+  <h1>Learning</h1>
+  <p class="subtitle">Guest lecture by TA Indranil Nyamsuren. Four questions on the final: two theories of how practice makes
+  perfect, two internal models that make fingerspelling possible, the dopamine signal that moves from juice to cue, and the
+  receptor that makes a synapse remember.</p>
+
+  <div data-toc></div>
+
+  <div class="box warn">
+    <span class="label">Read this first — source</span>
+    <p style="margin-bottom:0">This lecture's slides weren't available when this chapter was written (the final study guide is the only source),
+    so this chapter is built from the four study-guide questions and the standard textbook account of each. The ASL fingerspelling framing follows
+    the study guide; details the lecture added (specific data, figures) are <strong>not</strong> here. Check it against the lecture,
+    and trust the lecture where they differ.</p>
+  </div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>Behaviourist account:</strong> learning = strengthening stimulus–response associations through reinforcement and feedback; mental
+        states aren't needed. <strong>Constructivist account:</strong> learners actively build internal representations (models, schemas), connecting new
+        information to what they already know.</li>
+      <li><strong>Forward model:</strong> motor command &rarr; predicted sensory consequence ("if I send this command, my hand will look/feel like B").
+        <strong>Inverse model:</strong> desired outcome &rarr; the motor command that will produce it ("I want B — which finger commands?").</li>
+      <li><strong>Dopamine = reward prediction error.</strong> Unexpected juice &rarr; burst at the juice. After learning that a cue predicts juice &rarr;
+        burst at the <em>cue</em>, nothing at the juice. Expected juice omitted &rarr; dip below baseline when it should have come.</li>
+      <li><strong>LTP via AMPA + NMDA:</strong> glutamate opens AMPA receptors (Na⁺ in, depolarisation). NMDA receptors need glutamate <em>and</em>
+        depolarisation (to expel a Mg²⁺ block) &rarr; Ca²⁺ in &rarr; signalling that inserts more AMPA receptors &rarr; a stronger synapse. NMDA is a
+        coincidence detector.</li>
+    </ul>
+  </div>
+
+  <h2 id="theories">1. Behaviourist vs constructivist learning</h2>
+  <p>The study guide's running example: learning to <strong>fingerspell</strong> in American Sign Language — each letter is a handshape, and with
+  practice you go from slow, effortful, error-filled spelling to fast and fluent. Both theories predict that practice helps. They disagree about
+  <em>what</em> changes.</p>
+
+  <div class="scroll-x"><table>
+    <thead><tr><th></th><th>Behaviourist</th><th>Constructivist</th></tr></thead>
+    <tbody>
+      <tr><td><strong>What is learned</strong></td><td>Associations between stimuli and responses (letter &rarr; handshape)</td><td>Internal representations and models
+        the learner builds (how handshapes relate, what each feels like, how they combine)</td></tr>
+      <tr><td><strong>Driver</strong></td><td>Reinforcement and feedback: correct responses are rewarded and strengthened, errors aren't</td><td>Active engagement:
+        noticing structure, testing hypotheses, linking new knowledge to old</td></tr>
+      <tr><td><strong>The learner</strong></td><td>Passive recipient of environmental contingencies</td><td>Active builder of knowledge</td></tr>
+      <tr><td><strong>Role of errors</strong></td><td>Unreinforced responses fade</td><td>Errors are information that reveal where the model is wrong</td></tr>
+      <tr><td><strong>Fingerspelling improves because…</strong></td><td>Each time you produce "B" and the instructor says "good", the letter–handshape link
+        strengthens; repetition makes the response faster and more automatic</td><td>You build a model of the hand alphabet — "B is a flat hand with the thumb tucked;
+        C is the curve of the letter itself" — and refine it by comparing what you make with what you meant; new letters slot into that structure</td></tr>
+      <tr><td><strong>Predicts</strong></td><td>Improvement tracks amount of reinforced practice</td><td>Transfer: understanding the structure helps with letters and
+        words never practised; explaining <em>why</em> a handshape is formed helps</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box intuition"><span class="label">They aren't exclusive</span><p style="margin-bottom:0">The rest of this chapter shows both at work in the
+    brain. Dopamine prediction errors (§3) are reinforcement learning — behaviourism with a mechanism. Forward and inverse models (§2) are internal
+    models the learner builds — constructivism with a mechanism. And the course's theme — <a href="why-brain.html">active learning feels worse and
+    works better</a> — is a constructivist result: generating and testing beats being told.</p></div>
+
+  <h2 id="models">2. Inverse and forward models</h2>
+  <p>To produce a handshape you need to solve two problems, and the brain uses a separate internal model for each.</p>
+  <div class="grid2">
+    <div class="box defn"><span class="label">Inverse model</span><p style="margin-bottom:0"><strong>Desired outcome &rarr; motor command.</strong> "I want to
+      make the letter B — what commands do my finger muscles need?" It inverts the body's physics: from goal back to cause. A beginner's inverse model is
+      poor, so they have to think about each finger.</p></div>
+    <div class="box defn"><span class="label">Forward model</span><p style="margin-bottom:0"><strong>Motor command &rarr; predicted sensory outcome.</strong> "If I
+      send these commands, my hand will feel and look like this." It runs the physics forward. This is the feedforward model from
+      <a href="touch-proprioception.html#feedforward">Ch. 16</a> and <a href="action.html#delays">Ch. 17</a>.</p></div>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · The two models in one loop</div>
+    <svg viewBox="0 0 680 230" role="img" aria-label="Desired letter goes through inverse model to motor command; forward model predicts outcome; comparator with actual outcome produces error that trains both models">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="10" y="90" width="110" height="46" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/><text x="65" y="110" fill="var(--ink)">desired letter</text><text x="65" y="126" fill="var(--ink-mute)" font-size="10">"B"</text>
+        <rect x="160" y="90" width="110" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.8"/><text x="215" y="110" fill="var(--ink)">inverse model</text><text x="215" y="126" fill="var(--ink-mute)" font-size="10">goal → command</text>
+        <rect x="310" y="90" width="110" height="46" rx="8" fill="var(--panel)" stroke="var(--ink-mute)"/><text x="365" y="110" fill="var(--ink)">motor command</text><text x="365" y="126" fill="var(--ink-mute)" font-size="10">to fingers</text>
+        <rect x="460" y="20" width="120" height="46" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.8"/><text x="520" y="40" fill="var(--ink)">forward model</text><text x="520" y="56" fill="var(--ink-mute)" font-size="10">predicted feel / look</text>
+        <rect x="460" y="160" width="120" height="46" rx="8" fill="var(--panel)" stroke="var(--line-2)"/><text x="520" y="180" fill="var(--ink)">hand + senses</text><text x="520" y="196" fill="var(--ink-mute)" font-size="10">actual handshape</text>
+        <rect x="600" y="90" width="72" height="46" rx="8" fill="var(--panel)" stroke="var(--rose)" stroke-width="1.6"/><text x="636" y="110" fill="var(--ink)">compare</text><text x="636" y="126" fill="var(--ink-mute)" font-size="10">error</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.5" fill="none">
+        <path d="M120 113 H158"/><path d="M270 113 H308"/><path d="M420 105 C440 100 440 43 458 43"/><path d="M420 121 C440 126 440 183 458 183"/>
+        <path d="M580 43 C600 43 610 70 625 88"/><path d="M580 183 C600 183 610 160 625 138"/>
+      </g>
+      <path d="M636 138 C636 225 215 225 215 138" fill="none" stroke="var(--rose)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="420" y="224" font-size="10.5" fill="var(--rose)" text-anchor="middle">errors refine both models</text>
+    </svg>
+    <div class="caption">Schematic. The inverse model (orange) turns "B" into a command; the forward model (teal) predicts what that command will produce,
+    so an error can be caught before — or without — waiting for slow feedback. Comparing predicted with actual handshapes (pink) gives an error that
+    improves both. What to notice: a beginner relies on looking at their hand (slow feedback); an expert's accurate forward model lets them spell
+    fluently without looking — and notice a slip by feel instantly.</div>
+  </div>
+
+  <h2 id="dopamine">3. Dopamine and reward prediction error</h2>
+  <p>A monkey sits with a juice spout. First, juice arrives unexpectedly. Then a light (the cue) is introduced that reliably comes on a second or two
+  before the juice. Recordings from midbrain dopamine neurons (Schultz and colleagues) show:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Stage</th><th>At the cue</th><th>At the juice</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Before learning</strong> (juice unexpected)</td><td>No response</td><td><strong>Burst</strong></td></tr>
+      <tr><td><strong>After learning</strong> (cue predicts juice)</td><td><strong>Burst</strong></td><td>No change — juice was fully expected</td></tr>
+      <tr><td><strong>After learning, juice omitted</strong></td><td>Burst</td><td><strong>Dip below baseline</strong> at the time juice should have arrived</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box defn"><span class="label">Reward prediction error</span><p style="margin-bottom:0">Dopamine neurons signal <strong>received reward minus
+    expected reward</strong>: positive when things are better than expected, zero when as expected, negative when worse. The response moves from the
+    juice to the cue because the cue becomes the earliest reliable signal that reward is coming — once predicted, the juice is no surprise, but the cue's
+    appearance still is. In temporal-difference terms, $\delta_t = r_t + V_{t+1} - V_t$: the error at each moment is the reward now plus the change in
+    predicted future reward ($V$ is predicted value, $r$ is reward).</p></div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · Train the dopamine neuron</div>
+    <canvas id="tdCanvas" style="width:100%;display:block" aria-label="Dopamine prediction error over time within a trial, after a chosen number of training trials"></canvas>
+    <div class="controls">
+      <label>Training trials
+        <input type="range" id="tdN" min="1" max="100" step="1" value="1" data-out="tdNv" data-fmt="int">
+        <span class="val" id="tdNv"></span></label>
+      <label><input type="checkbox" id="tdOmit"> Omit the juice on this trial</label>
+    </div>
+    <div class="out" id="tdOut"></div>
+    <div class="caption">A temporal-difference learning model (learning rate 0.3; the cue arrives at an unpredictable time, then juice follows after a fixed
+    delay). Bars show the prediction error $\delta$ at each moment of the chosen trial — the model's dopamine signal. What to notice: on trial 1 the whole
+    burst is at the juice (1.0). By trial 50 the burst has moved to the cue (1.0) and the juice gets nothing. Tick "omit" after training and a dip of
+    &minus;1.0 appears exactly when the juice was due. In this simple model the burst travels back through the delay over trials (around trials 3–30 you
+    can see it mid-way); real neurons show the transfer less gradually, but the endpoints are the same.</div>
+  </div>
+
+  <p>This connects back to <a href="cravings.html#constructed">cravings</a> ("drugs hijack dopamine prediction-error learning" — a drug produces a dopamine
+  surge however well it is predicted, so cues keep gaining value) and to the <a href="action.html#rewards">reward term</a> in action.</p>
+
+  <h2 id="ltp">4. AMPA and NMDA: how a synapse strengthens</h2>
+  <p>You met <a href="neurons-synapses.html">long-term potentiation</a> as "a synapse gets stronger with use". The study guide now wants the mechanism.
+  Both receptors sit on the postsynaptic membrane and both bind glutamate. They differ in what else they need:</p>
+  <div class="grid2">
+    <div class="box defn"><span class="label">AMPA receptor</span><p style="margin-bottom:0">Opens whenever glutamate binds. Lets <strong>Na⁺</strong> in &rarr;
+      depolarises the postsynaptic cell. Does the everyday transmission.</p></div>
+    <div class="box defn"><span class="label">NMDA receptor</span><p style="margin-bottom:0">Needs glutamate <strong>and</strong> a depolarised membrane: at rest, a
+      <strong>Mg²⁺ ion plugs</strong> the channel; enough depolarisation pushes it out. Then it lets <strong>Ca²⁺</strong> (and Na⁺) in. A
+      <strong>coincidence detector</strong>: it opens only when the presynaptic cell is releasing <em>and</em> the postsynaptic cell is active.</p></div>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 3 · Make the synapse learn</div>
+    <svg id="ltpSvg" viewBox="0 0 660 260" role="img" aria-label="Postsynaptic membrane with AMPA and NMDA receptors; toggles show glutamate binding, depolarisation, Mg block, calcium entry"></svg>
+    <div class="controls">
+      <label><input type="checkbox" id="ltpGlu" checked> Presynaptic glutamate released</label>
+      <label><input type="checkbox" id="ltpDep"> Postsynaptic cell strongly depolarised (e.g. many inputs at once)</label>
+    </div>
+    <div class="out" id="ltpOut"></div>
+    <div class="caption">Schematic. Orange: AMPA receptors; violet: NMDA receptor with its Mg²⁺ plug (pink). What to notice: glutamate alone opens AMPA but not
+    NMDA — the plug stays. Depolarisation alone does nothing, since there's no glutamate. Only both together pop the plug, let Ca²⁺ in, and trigger the
+    insertion of extra AMPA receptors (gold): the synapse now responds more strongly to the same glutamate. That is "cells that fire together wire
+    together" (Hebb), in molecules.</div>
+  </div>
+
+  <ol>
+    <li>Presynaptic action potential &rarr; glutamate released.</li>
+    <li>Glutamate binds AMPA &rarr; Na⁺ in &rarr; postsynaptic depolarisation. (Glutamate also binds NMDA, but Mg²⁺ blocks it.)</li>
+    <li>If the postsynaptic cell is strongly depolarised (strong, repeated or coincident input), Mg²⁺ is expelled from NMDA.</li>
+    <li>Ca²⁺ flows in through NMDA.</li>
+    <li>Ca²⁺ activates intracellular signalling (kinases) that <strong>inserts more AMPA receptors</strong> into the membrane (and makes existing ones more
+      effective).</li>
+    <li>Next time, the same glutamate produces a bigger response: <strong>LTP</strong>. AMPA does the strengthening; NMDA decides <em>when</em>.</li>
+  </ol>
+
+  <h2 id="problems">5. Problems</h2>
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Two classrooms</div>
+    <div class="g-body"><p>Class A learns fingerspelling by drilling letters with immediate "right/wrong" feedback. Class B is shown how handshapes relate to the
+    printed letters, explains each to a partner, and spells new words from day one. Which theory motivates each design, and what result would favour
+    constructivism?</p></div>
+    <details class="step"><summary>Answer</summary><div><p>A is behaviourist (reinforced S–R practice); B is constructivist (building a structured model,
+    active explanation). Both should improve on practised letters. Constructivism predicts B does better on <em>transfer</em> — spelling unpractised words,
+    recognising letters signed by others — because they built a model rather than isolated associations. Equal performance on practised items but better
+    transfer for B would favour constructivism.</p></div></details>
+  </div>
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Block the NMDA receptor</div>
+    <div class="g-body"><p>A drug blocks NMDA receptors but leaves AMPA receptors working. Predict (a) ordinary synaptic transmission and (b) LTP.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) Largely normal — AMPA carries everyday transmission. (b) LTP is prevented: without NMDA
+    there's no Ca²⁺ entry on coincident activity, so no signal to insert AMPA receptors. Learning that depends on LTP (e.g. some hippocampal memory) should
+    be impaired while moment-to-moment function is spared. That dissociation is classic evidence that NMDA is the gate for learning.</p></div></details>
+  </div>
+
+  <h2 id="check">6. Check yourself</h2>
+  <div class="quiz" data-answer="1">
+    <div class="q">After a monkey learns a cue predicts juice, dopamine neurons respond…</div>
+    <button class="opt">at the juice, more strongly than before</button>
+    <button class="opt">at the cue, and not at the (expected) juice</button>
+    <button class="opt">at both equally</button>
+    <button class="opt">at neither, because learning is complete</button>
+    <div class="why"><strong>Why:</strong> prediction error moves to the earliest predictor. An expected juice produces no error; an omitted one produces a dip.</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="q">The NMDA receptor acts as a coincidence detector because it needs…</div>
+    <button class="opt">only glutamate</button>
+    <button class="opt">only depolarisation</button>
+    <button class="opt">glutamate binding and postsynaptic depolarisation (to remove the Mg²⁺ block)</button>
+    <button class="opt">dopamine and glutamate</button>
+    <div class="why"><strong>Why:</strong> presynaptic activity (glutamate) and postsynaptic activity (depolarisation) must coincide — Hebb's rule.</div>
+  </div>
+  <div class="quiz" data-answer="0">
+    <div class="q">"Given the command I'm sending, my hand will feel like a B" describes…</div>
+    <button class="opt">a forward model</button>
+    <button class="opt">an inverse model</button>
+    <button class="opt">a reward prediction error</button>
+    <button class="opt">a behaviourist association</button>
+    <div class="why"><strong>Why:</strong> forward = command &rarr; predicted outcome. Inverse = desired outcome &rarr; command.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  // ---------- Figure 2: TD learning ----------
+  const cv = document.getElementById("tdCanvas"), nEl = document.getElementById("tdN"), om = document.getElementById("tdOmit"), out = document.getElementById("tdOut");
+  const T = 16, CUE = 4, REW = 10, ALPHA = 0.3;
+  function run(N, omit) {
+    const V = new Array(T + 1).fill(0); let d = [];
+    for (let n = 1; n <= N; n++) {
+      const last = n === N; d = new Array(T).fill(0);
+      for (let t = 0; t < T; t++) {
+        const vt = t >= CUE ? V[t] : 0, vn = t + 1 >= CUE ? V[t + 1] : 0;
+        const r = (t === REW && !(omit && last)) ? 1 : 0, delta = r + vn - vt;
+        d[t] = delta; if (t >= CUE) V[t] += ALPHA * delta;
+      }
+    }
+    return d;
+  }
+  function draw() {
+    const d = run(+nEl.value, om.checked);
+    const W = cv.clientWidth || 600, H = 240; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + "px";
+    const c = cv.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), rose = SG.css("--rose"), tea = SG.css("--accent-2"), gold = SG.css("--gold");
+    const X = t => 50 + t / T * (W - 70), bw = (W - 70) / T * 0.7, Y0 = 130, sc = 90;
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(50, Y0); c.lineTo(W - 20, Y0); c.stroke();
+    d.forEach((v, t) => { c.fillStyle = v >= 0 ? acc : rose; const h = v * sc; c.fillRect(X(t), v >= 0 ? Y0 - h : Y0, bw, Math.abs(h)); });
+    c.fillStyle = tea; c.font = "bold 12px sans-serif"; c.fillText("cue", X(CUE - 1), 225);
+    c.fillStyle = gold; c.fillText(om.checked ? "juice (omitted)" : "juice", X(REW), 225);
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("dopamine (prediction error) ↑", 56, 20); c.fillText("time in trial →", W - 110, 205);
+    out.textContent = `Trial ${nEl.value}: response at cue = ${d[CUE - 1].toFixed(2)}, at juice time = ${d[REW].toFixed(2)}`;
+  }
+  nEl.addEventListener("input", draw); om.addEventListener("change", draw);
+  document.addEventListener("themechange", draw); window.addEventListener("resize", draw); draw();
+
+  // ---------- Figure 3: AMPA / NMDA ----------
+  const svg = document.getElementById("ltpSvg"), glu = document.getElementById("ltpGlu"), dep = document.getElementById("ltpDep"), lOut = document.getElementById("ltpOut");
+  function drawLtp() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const G = glu.checked, D = dep.checked, nmdaOpen = G && D;
+    svg.appendChild(SG.el("rect", { x: 20, y: 20, width: 620, height: 50, rx: 25, fill: "var(--bg-soft)", stroke: "var(--line-2)" }));
+    svg.appendChild(SG.el("text", { x: 330, y: 50, "text-anchor": "middle", "font-size": 12, fill: "var(--ink-mute)" }, "presynaptic terminal"));
+    if (G) for (let i = 0; i < 14; i++) svg.appendChild(SG.el("circle", { cx: 60 + i * 42, cy: 95 + (i % 3) * 8, r: 4, fill: "var(--accent-2)" }));
+    svg.appendChild(SG.el("rect", { x: 20, y: 140, width: 620, height: 14, fill: "var(--line-2)" }));
+    svg.appendChild(SG.el("text", { x: 330, y: 245, "text-anchor": "middle", "font-size": 12, fill: "var(--ink-mute)" }, D ? "postsynaptic cell — depolarised" : "postsynaptic cell — at rest"));
+    const rec = (x, col, open, label) => {
+      svg.appendChild(SG.el("rect", { x: x - 14, y: 128, width: 28, height: 38, rx: 6, fill: col, opacity: open ? 0.95 : 0.45 }));
+      svg.appendChild(SG.el("rect", { x: x - 3, y: 128, width: 6, height: 38, fill: open ? "var(--panel)" : col }));
+      svg.appendChild(SG.el("text", { x, y: 184, "text-anchor": "middle", "font-size": 11, fill: "var(--ink)" }, label));
+    };
+    rec(130, "var(--accent)", G, "AMPA"); rec(230, "var(--accent)", G, "AMPA");
+    rec(380, "var(--accent-3)", nmdaOpen, "NMDA");
+    if (!nmdaOpen) svg.appendChild(SG.el("circle", { cx: 380, cy: 140, r: 7, fill: "var(--rose)" }));
+    else svg.appendChild(SG.el("circle", { cx: 400, cy: 112, r: 7, fill: "var(--rose)" }));
+    svg.appendChild(SG.el("text", { x: nmdaOpen ? 412 : 392, y: nmdaOpen ? 110 : 132, "font-size": 10.5, fill: "var(--rose)" }, "Mg²⁺"));
+    if (G) { [125, 225].forEach(x => svg.appendChild(SG.el("text", { x: x - 2, y: 210, "font-size": 11, fill: "var(--accent)" }, "Na⁺ ↓"))); }
+    if (nmdaOpen) {
+      svg.appendChild(SG.el("text", { x: 368, y: 210, "font-size": 11, fill: "var(--accent-3)" }, "Ca²⁺ ↓"));
+      [500, 560].forEach(x => { svg.appendChild(SG.el("rect", { x: x - 14, y: 128, width: 28, height: 38, rx: 6, fill: "var(--gold)", opacity: .9 })); svg.appendChild(SG.el("text", { x, y: 184, "text-anchor": "middle", "font-size": 11, fill: "var(--ink)" }, "new AMPA")); });
+    }
+    lOut.textContent = !G && !D ? "Nothing happens — no glutamate, no depolarisation."
+      : G && !D ? "AMPA opens (Na⁺ in, small depolarisation). NMDA binds glutamate but stays plugged by Mg²⁺ → no Ca²⁺, no LTP. Ordinary transmission."
+      : !G && D ? "Depolarised, but no glutamate: NMDA's plug could leave, yet the channel isn't bound — no Ca²⁺, no LTP."
+      : "Coincidence! Mg²⁺ expelled, Ca²⁺ flows through NMDA → kinases → more AMPA receptors inserted → LTP: the synapse is stronger next time.";
+  }
+  glu.addEventListener("change", drawLtp); dep.addEventListener("change", drawLtp); drawLtp();
+});
+</script>
+</body>
+</html>

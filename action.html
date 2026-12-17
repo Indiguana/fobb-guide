@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action: the rules · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="action">
+<main>
+
+  <div class="eyebrow">Part VII · Touch &amp; action</div>
+  <h1>Action: the rules</h1>
+  <p class="subtitle">"Motor control is not just biomechanics. It is psychology. Every movement is a decision." This
+  chapter is the algorithmic level of action: five ingredients, one loop, and the reason a short stick is harder to
+  balance than a long one.</p>
+
+  <div data-toc></div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>Why move (computational):</strong> movement is the only way to affect the world (besides sweating) —
+        communication, foraging, reproduction, self-expression. The sea squirt eats its own brain once it stops moving.</li>
+      <li><strong>Five algorithmic components:</strong> sensory input, predictions, costs, rewards, goals.</li>
+      <li><strong>Predictions overcome delays.</strong> Proprioception reaches the brain about 30 ms late; motor commands
+        reach muscles about 20 ms late. A feedforward model predicts instead of waiting — e.g. <strong>anticipatory postural
+        adjustments</strong> tense your glutes <em>before</em> you shift a backpack forward.</li>
+      <li><strong>Costs to minimise:</strong> <strong>error</strong> (signal-dependent noise: bigger force &rarr; more noise,
+        so we plan low-force movements), <strong>energy</strong> (natural walking speed; switching to running when walking
+        becomes costlier), <strong>cognitive effort</strong> (pre-crastination).</li>
+      <li><strong>Rewards to maximise:</strong> we move faster toward rewards because of <strong>temporal discounting</strong>
+        (a reward later is worth less, so slowness has an opportunity cost). Rare, large rewards can cause
+        <strong>choking under pressure</strong>.</li>
+      <li><strong>Utility = Reward &minus; Cost.</strong> <strong>Motor goal</strong> = intended outcome of a movement; goals exist
+        on multiple levels and are independent of the specific movement used.</li>
+      <li>The full loop: feedforward model &rarr; comparator (Bayes) &rarr; utility evaluator (goals, costs, rewards) &rarr;
+        select movement; sensory prediction errors update the model.</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <span class="label">Numbering</span>
+    <p style="margin-bottom:0">The final study guide's <strong>Lectures 14–15: Action</strong> are the slide decks
+    <em>L14_Action_Part1</em> and <em>L16_Action_PartII</em>. This chapter covers the rules (both decks); the hardware —
+    M1, the corticospinal tract, cerebellum, basal ganglia, lesions and brain–machine interfaces — is
+    <a href="motor-system.html">Ch. 18</a>.</p>
+  </div>
+
+  <h2 id="why">1. Why move at all?</h2>
+  <p>Why do animals have brains? The lecture's answer: <strong>for adaptable and complex movement</strong>. The juvenile
+  sea squirt swims about with a simple nervous system; once it attaches to a rock for life, it digests most of it. No
+  movement to plan, no brain worth keeping. Movement is the only way to affect the world around you (sweating aside), and
+  every goal you have runs through it: <strong>communication</strong>, <strong>foraging for food</strong>,
+  <strong>reproduction</strong>, <strong>self-expression</strong> (dance, music).</p>
+
+  <p>Humans are remarkable movers, and the algorithms behind it are poorly understood. The lecture's evidence: impressive
+  robots mostly rely on <strong>mimicry and teleoperation</strong> (a human driving them), not interpretable algorithms, and
+  even a robot that masters one task generalises badly to the next. Wittgenstein's question — "what is left over if I
+  subtract the fact that my arm goes up from the fact that I raise my arm?" — is the point: what's left over is the
+  decision, and that is psychology, not biomechanics.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · The five ingredients of the movement algorithm</div>
+    <svg viewBox="0 0 680 230" role="img" aria-label="Sensory input and predictions combine into a percept; costs, rewards and goals feed an evaluator; together they select a movement">
+      <g font-size="12" text-anchor="middle">
+        <rect x="20" y="30" width="130" height="42" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.6"/><text x="85" y="56" fill="var(--ink)">sensory input</text>
+        <rect x="20" y="100" width="130" height="42" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/><text x="85" y="126" fill="var(--ink)">predictions</text>
+        <rect x="220" y="64" width="120" height="42" rx="8" fill="var(--bg-soft)" stroke="var(--line-2)"/><text x="280" y="90" fill="var(--ink)">percept</text>
+        <rect x="220" y="160" width="60" height="38" rx="8" fill="var(--panel)" stroke="var(--rose)" stroke-width="1.6"/><text x="250" y="184" fill="var(--ink)">costs</text>
+        <rect x="290" y="160" width="70" height="38" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.6"/><text x="325" y="184" fill="var(--ink)">rewards</text>
+        <rect x="370" y="160" width="60" height="38" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/><text x="400" y="184" fill="var(--ink)">goals</text>
+        <rect x="500" y="90" width="150" height="50" rx="8" fill="var(--panel)" stroke="var(--ink-mute)" stroke-width="1.6"/><text x="575" y="112" fill="var(--ink)">select movement</text><text x="575" y="128" fill="var(--ink-mute)" font-size="10.5">max utility = reward − cost</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.5" fill="none">
+        <path d="M150 51 C185 51 190 80 218 82"/><path d="M150 121 C185 121 190 92 218 90"/>
+        <path d="M340 85 C420 85 450 110 498 112"/><path d="M325 158 C330 130 440 125 498 120"/>
+      </g>
+    </svg>
+    <div class="caption">The lecture's map of the algorithmic level. The top half is the perception rule from
+    <a href="touch-proprioception.html#prediction">touch</a> — input &times; prediction. The bottom half is what action adds:
+    costs, rewards and goals decide which of the near-infinite possible movements you actually make. Sections 2–5 take one
+    ingredient each.</div>
+  </div>
+
+  <h2 id="delays">2. Predictions overcome delays</h2>
+
+  <p>The nervous system is slow. Proprioceptive signals take about <strong>30 ms</strong> to reach the brain, and motor
+  commands about <strong>20 ms</strong> to reach the muscles — before counting any processing in between, and visual feedback
+  is slower still. A system that only reacted to feedback would always be correcting a world that had already moved on.</p>
+
+  <p>The lecture's demo: balance a stick on your palm. A long stick is easy; a short one falls before you can react. Why?
+  A stick topples on a time scale set by its length — longer sticks have more inertia and tip more slowly — and stick
+  balancing is <strong>primarily feedback-driven, with minimal feedforward prediction</strong>. With the short stick, by the
+  time the brain registers the tip it has already fallen. Robots with minimal delays beat humans at it. Try it:</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · Balance a stick through a delayed feedback loop</div>
+    <canvas id="stCanvas" style="width:100%;display:block" aria-label="Animated inverted pendulum balanced by a delayed controller"></canvas>
+    <div class="controls">
+      <label>Stick length
+        <input type="range" id="stLen" min="0.1" max="1.5" step="0.05" value="0.25" data-out="stLv" data-dp="2">
+        <span class="val" id="stLv"></span>&nbsp;m</label>
+      <label>Total loop delay
+        <input type="range" id="stDel" min="0" max="250" step="10" value="200" data-out="stDv" data-fmt="int">
+        <span class="val" id="stDv"></span>&nbsp;ms</label>
+      <button class="btn primary" id="stGo">Restart</button>
+    </div>
+    <div class="out" id="stOut"></div>
+    <div class="caption">A simplified model: an inverted pendulum whose controller pushes back against the tilt it
+    <em>saw</em> — but it sees the tilt from <em>delay</em> milliseconds ago. Gains scale with the stick, so only the delay and
+    the length differ between runs. The delay slider stands for the whole loop (conduction <em>plus</em> processing), not just
+    the 30 + 20 ms of conduction. What to notice: at 200 ms the 10 cm stick falls in about 0.5 s, the 25 cm in about 1.1 s and
+    the 50 cm in about 2.6 s, while a 1 m stick stays up; drop the delay to 50 ms and every length survives. Length buys time
+    (the stick's natural tipping time grows with the square root of its length), and delay spends it.</div>
+  </div>
+
+  <h3 id="anticipatory">Anticipatory postural adjustments</h3>
+  <p>The brain's fix is to stop waiting. Stand up and swing a heavy backpack forward: the shift would tip you over, but you
+  don't fall, because your glutes and calf muscles tighten <em>before</em> the backpack moves. That is an <strong>anticipatory
+  muscle adjustment</strong>: a feedforward model predicted the disturbance your own arm movement would cause and issued the
+  correction in advance. If you waited for the vestibular and proprioceptive signals that you were falling, the correction
+  would arrive 50+ ms too late.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 3 · The feedforward algorithm for action</div>
+    <svg viewBox="0 0 680 250" role="img" aria-label="Loop: motor command, feedforward prediction, comparator, actual sensory outcome, prediction errors updating the model">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="20" y="100" width="120" height="48" rx="8" fill="var(--panel)" stroke="var(--ink-mute)" stroke-width="1.5"/><text x="80" y="120" fill="var(--ink)">motor command</text><text x="80" y="136" fill="var(--ink-mute)" font-size="10">move backpack forward</text>
+        <rect x="210" y="20" width="160" height="48" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/><text x="290" y="40" fill="var(--ink)">predicted outcome</text><text x="290" y="56" fill="var(--ink-mute)" font-size="10">feedforward model: "I'll tip"</text>
+        <rect x="210" y="180" width="160" height="48" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.6"/><text x="290" y="200" fill="var(--ink)">actual outcome</text><text x="290" y="216" fill="var(--ink-mute)" font-size="10">feedback (delayed)</text>
+        <rect x="440" y="100" width="100" height="48" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/><text x="490" y="120" fill="var(--ink)">comparator</text><text x="490" y="136" fill="var(--ink-mute)" font-size="10">Bayes' rule</text>
+        <rect x="570" y="100" width="100" height="48" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.6"/><text x="620" y="120" fill="var(--ink)">select movement</text><text x="620" y="136" fill="var(--ink-mute)" font-size="10">activate glutes</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.5" fill="none">
+        <path d="M140 116 C170 116 175 44 208 44"/><path d="M140 132 C170 132 175 204 208 204"/>
+        <path d="M370 44 C410 44 410 116 438 118"/><path d="M370 204 C410 204 410 132 438 130"/><path d="M540 124 H568"/>
+        <path d="M490 150 C490 240 300 245 290 230" stroke="var(--rose)" stroke-dasharray="4 3"/>
+      </g>
+      <text x="420" y="246" font-size="10.5" fill="var(--rose)" text-anchor="middle">prediction errors update the model</text>
+    </svg>
+    <div class="caption">The same loop as tickling (<a href="touch-proprioception.html#feedforward">Ch. 16</a>), now used to act.
+    The prediction lets you select the correction in advance; expected feedback is suppressed, and any leftover
+    <em>prediction error</em> (rose, dashed) updates the feedforward model so next time is better. The
+    <a href="motor-system.html#cerebellum">cerebellum</a> is where this model lives — lose it and you are back to steering by
+    delayed feedback.</div>
+  </div>
+
+  <h2 id="costs">3. Costs: error, energy and effort</h2>
+
+  <p>There are near-infinite ways to catch a ball: any path, any arm configuration, any level of muscle stiffness. Yet
+  everyone moves almost the same way. The lecture's answer is that we all minimise the same costs.</p>
+
+  <h3 id="sdn">Minimise error: signal-dependent noise</h3>
+  <div class="box defn">
+    <span class="label">Signal-dependent noise</span>
+    <p style="margin-bottom:0">Motor noise grows with the size of the command: <strong>larger forces &rarr; larger motor noise
+    &rarr; more errors</strong>; smaller forces &rarr; less noise &rarr; fewer errors. So the brain <strong>plans movements to
+    minimise force</strong>, which minimises error. This is why fast, jerky movements are sloppy and smooth movements are
+    accurate.</p>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 4 · Where the hand might land</div>
+    <canvas id="sdCanvas" style="width:100%;display:block" aria-label="Scatter of reach endpoints that widens with force"></canvas>
+    <div class="controls">
+      <label>Peak force (movement speed)
+        <input type="range" id="sdF" min="1" max="10" step="0.5" value="3" data-out="sdFv" data-dp="1">
+        <span class="val" id="sdFv"></span></label>
+      <button class="btn" id="sdAgain">Throw 200 reaches</button>
+    </div>
+    <div class="out" id="sdOut"></div>
+    <div class="caption">Each dot is one simulated reach to the gold target; the noise on each reach has a standard deviation
+    proportional to force (noise = 0.6 mm per unit of force, times a random normal). The blue circle in the lecture is this
+    cloud. What to notice: doubling the force doubles the spread, so the fraction of reaches that hit the target falls sharply —
+    readout computed from the 200 dots drawn. Choosing a gentler movement is choosing accuracy.</div>
+  </div>
+
+  <h3 id="energy">Minimise energy</h3>
+  <p>If you could reach freely 1000 times in any direction on a table, you would favour the directions that are
+  cheapest for your arm's mechanics. The cleaner example is gait. <strong>Our natural walking speed is the one that minimises
+  energy spent per metre</strong>, and <strong>at higher speeds we switch to running because it becomes less energetically
+  costly</strong> than walking that fast.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 5 · Walk or run? (schematic)</div>
+    <canvas id="gtCanvas" style="width:100%;display:block" aria-label="Energy per metre for walking and running versus speed"></canvas>
+    <div class="controls">
+      <label>Speed
+        <input type="range" id="gtV" min="0.6" max="3.2" step="0.05" value="1.3" data-out="gtVv" data-dp="2">
+        <span class="val" id="gtVv"></span>&nbsp;m/s</label>
+    </div>
+    <div class="out" id="gtOut"></div>
+    <div class="caption">Schematic curves, shaped so that walking's cheapest speed is about 1.3 m/s and the walk–run crossover is
+    about 2.0 m/s — typical human values, not data from the lecture. Walking cost per metre is U-shaped; running's is roughly
+    flat. What to notice: past the crossover, forcing yourself to keep walking costs more than breaking into a run. You switch
+    gaits right about where the curves cross, without being told to.</div>
+  </div>
+
+  <h3 id="effort">Minimise cognitive effort</h3>
+  <p>You're at the grocery store for flour, but you also want to browse. Do you grab the flour first and carry it around, or
+  browse and pick it up last? Many people grab it first. <strong>Pre-crastination</strong> — doing something early to get it off
+  your mind, <em>even if it costs more physical effort</em> — shows that mental effort (holding a to-do in memory) is a cost
+  the motor system trades against physical effort.</p>
+
+  <h2 id="rewards">4. Rewards: vigor, discounting and choking</h2>
+
+  <p>We move to maximise reward, and reward changes <em>how</em> we move, not just whether. People move their eyes faster toward
+  faces than toward random objects, because looking at faces is more rewarding. We reach faster for things we value. Why
+  should value change speed?</p>
+
+  <div class="box defn">
+    <span class="label">Temporal discounting</span>
+    <p style="margin-bottom:0">People prefer smaller rewards now over larger rewards later — fifty dollars today over a hundred in
+    a month. A reward's present value shrinks with delay. A standard way to write it is hyperbolic,
+    $V = A / (1 + kD)$: present value $V$ of an amount $A$ after a delay $D$, where $k$ is how steeply you discount.
+    Consequence for movement: <strong>slower movements carry an opportunity cost — every extra millisecond delays access to
+    future rewards</strong>. So the more a reward is worth, the faster you go for it.</p>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 6 · Fifty now, or a hundred in a month?</div>
+    <canvas id="tdCanvas" style="width:100%;display:block" aria-label="Hyperbolic discount curve of a delayed reward"></canvas>
+    <div class="controls">
+      <label>Discount rate k
+        <input type="range" id="tdK" min="0" max="0.15" step="0.001" value="0.033" data-out="tdKv" data-dp="3">
+        <span class="val" id="tdKv"></span>&nbsp;per day</label>
+    </div>
+    <div class="out" id="tdOut"></div>
+    <div class="caption">The curve is the present value of a hundred-dollar reward as its delay grows, $V = 100/(1 + kD)$; the
+    dashed line is fifty now. What to notice: at $k \approx 0.033$ per day the two options are worth the same (100 &divide; 2 = 50
+    at 30 days); a steeper discounter (k = 0.1) values the delayed hundred at just 25 and grabs the fifty. The same arithmetic
+    applied to milliseconds is why people <strong>walk faster where time matters more</strong> — city-dwellers in places where
+    time is worth more walk faster.</div>
+  </div>
+
+  <h3 id="choking">Choking under pressure</h3>
+  <p><strong>Choking under pressure</strong> — a drop in motor performance in a high-reward situation. Rare, high rewards
+  (a jackpot) can induce it: the very reward that should invigorate movement makes it worse. The lecture leaves "why might we
+  choke?" as a think-pair-share. Three standard answers <span class="pill">beyond the slides</span>:</p>
+  <ul>
+    <li><strong>Explicit monitoring</strong> — high stakes make you attend consciously to a skill that runs best automatically,
+      breaking it into slow, error-prone steps (the expert golfer thinking about their wrists).</li>
+    <li><strong>Distraction</strong> — worry about the outcome eats the working memory the task needs.</li>
+    <li><strong>Overarousal / loss aversion</strong> — a big potential loss makes people tense up; tensing raises force and
+      stiffness, and by signal-dependent noise (§3) more force means more error.</li>
+  </ul>
+  <p>The last answer ties the chapter together: a reward can push the system to a high-force, high-noise way of moving.</p>
+
+  <div class="box key">
+    <span class="label">One equation for costs and rewards</span>
+    <p style="margin-bottom:0" class="center"><strong>Utility = Reward &minus; Cost</strong></p>
+    <p style="margin-bottom:0">The movement you choose is the one with the highest utility. Moving faster earns reward sooner (less
+    discounting) but costs energy and accuracy (signal-dependent noise). Your movement speed is where those trade off — which
+    is why the same reach is faster when the prize is bigger.</p>
+  </div>
+
+  <h2 id="goals">5. Goals</h2>
+  <div class="box defn">
+    <span class="label">Motor goal</span>
+    <p style="margin-bottom:0">The intended outcome of a movement. <strong>Motor goals can be independent of the specific
+    movements used to achieve them</strong>, and <strong>motor goals exist on multiple levels</strong>.</p>
+  </div>
+  <p>Write "Able was I ere I saw Elba" with your dominant hand, then your other hand, then with a pen in your mouth or held by
+  your foot. The handwriting is recognisably yours every time, though completely different muscles did it. The goal (these
+  letter shapes) is stored separately from the movements. And goals stack, like the lecture's basketball example:</p>
+  <div class="scroll-x"><table class="tight">
+    <thead><tr><th>Level</th><th>Goal</th></tr></thead>
+    <tbody>
+      <tr><td>Highest</td><td>Win the game</td></tr>
+      <tr><td>&darr;</td><td>See the ball drop through the hoop</td></tr>
+      <tr><td>Lowest</td><td>Feel the correct movement</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Motor goals define which actions are costly and rewarding.</strong> "See the ball drop" makes a miss costly; "win the
+  game" might make a safe pass more rewarding than a hard shot. The same hierarchy returns in
+  <a href="cognitive-control.html#hierarchy">cognitive control</a> (make coffee &rarr; add sugar &rarr; reach for spoon).</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 7 · The full action algorithm</div>
+    <svg viewBox="0 0 700 260" role="img" aria-label="Feedforward model and comparator feed a utility evaluator with goals, costs and rewards, which selects the movement">
+      <g font-size="11" text-anchor="middle">
+        <rect x="10" y="105" width="100" height="44" rx="8" fill="var(--panel)" stroke="var(--ink-mute)"/><text x="60" y="124" fill="var(--ink)">motor command</text><text x="60" y="139" fill="var(--ink-mute)" font-size="9.5">(M1)</text>
+        <rect x="150" y="20" width="150" height="44" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/><text x="225" y="39" fill="var(--ink)">predicted outcome</text><text x="225" y="54" fill="var(--ink-mute)" font-size="9.5">(feedforward; cerebellum)</text>
+        <rect x="150" y="190" width="150" height="44" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.6"/><text x="225" y="209" fill="var(--ink)">actual outcome</text><text x="225" y="224" fill="var(--ink-mute)" font-size="9.5">(feedback; S1)</text>
+        <rect x="340" y="105" width="100" height="44" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/><text x="390" y="124" fill="var(--ink)">comparator</text><text x="390" y="139" fill="var(--ink-mute)" font-size="9.5">(Bayes' rule)</text>
+        <rect x="470" y="95" width="110" height="64" rx="8" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.6"/><text x="525" y="116" fill="var(--ink)">utility evaluator</text><text x="525" y="131" fill="var(--ink-mute)" font-size="9.5">(basal ganglia)</text><text x="525" y="146" fill="var(--ink-mute)" font-size="9.5">goals · costs · rewards</text>
+        <rect x="605" y="105" width="85" height="44" rx="8" fill="var(--panel)" stroke="var(--ink-mute)"/><text x="647" y="124" fill="var(--ink)">select</text><text x="647" y="139" fill="var(--ink-mute)" font-size="9.5">(SPL, IPL goals)</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.5" fill="none">
+        <path d="M110 120 C130 120 130 42 148 42"/><path d="M110 134 C130 134 130 212 148 212"/>
+        <path d="M300 42 C325 42 320 118 338 120"/><path d="M300 212 C325 212 320 134 338 134"/>
+        <path d="M440 127 H468"/><path d="M580 127 H603"/>
+      </g>
+    </svg>
+    <div class="caption">The lecture's complete loop, with the brain region the Part II deck assigns to each box in brackets. The
+    labels are previewed here so you can see the algorithm and the implementation are the same picture; each region is taught in
+    <a href="motor-system.html">Ch. 18</a>. Memorise this figure — the study guide asks you to "integrate sensory input,
+    predictions, cost minimisation and reward maximisation", and this is that integration.</div>
+  </div>
+
+  <h2 id="problems">6. Problems</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Why do expert typists slow down when someone offers them a large bonus?</div>
+    <div class="g-body"><p>A typist averages 90 words per minute with 2% errors. Offered a big cash bonus for a single error-free
+    paragraph, they type it with <em>more</em> errors. Use the action algorithm to explain, and suggest one change to the bonus that
+    should reduce the effect.</p></div>
+    <details class="step"><summary>Step 1 — What phenomenon is this?</summary><div><p>Choking under pressure: a drop in motor
+    performance in a high-reward situation. The question wants a mechanism, not a label.</p></div></details>
+    <details class="step"><summary>Step 2 — Mechanism</summary><div><p>Explicit monitoring: a skilled, automatic movement is
+    pulled under conscious control and broken into slow pieces. Or overarousal: tension raises force and stiffness, and by
+    signal-dependent noise more force means more error. Either way, the reward changed how the movement was produced.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>Make the reward less rare and less jackpot-like — many small bonuses
+    instead of one big one — or distract from the stakes (e.g. a concurrent counting task to stop explicit monitoring). The
+    takeaway: rewards normally invigorate movement through temporal discounting, but rare, large rewards can backfire.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Which costs explain this?</div>
+    <div class="g-body"><p>For each, name the cost being minimised: (a) You reach for a full cup of coffee slowly and smoothly.
+    (b) On a treadmill sped up gradually, you break into a jog at about 2 m/s. (c) You take out the trash the moment you notice it,
+    though it means two trips instead of one.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) <strong>Error</strong> — low force reduces signal-dependent noise,
+    so less spilling. (b) <strong>Energy</strong> — past the crossover, running costs less per metre than walking. (c)
+    <strong>Cognitive effort</strong> — pre-crastination: you pay extra physical effort to stop holding the task in mind.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Delays and the backpack</div>
+    <div class="g-body"><p>Proprioception takes about 30 ms to reach the brain and motor commands about 20 ms to reach the muscles.
+    Explain why a purely feedback-driven system would fall over when you swing a backpack forward, and what EMG recordings from
+    your glutes should show if the brain uses prediction instead.</p></div>
+    <details class="step"><summary>Step 1 — Count the loop</summary><div><p>Feedback alone means: backpack moves &rarr; body starts to
+    tip &rarr; 30 ms to sense it &rarr; processing &rarr; 20 ms to get the correction to the muscle. At least 50 ms plus processing
+    after the tip has begun — the body is already falling.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>With a feedforward model, the brain predicts the disturbance from its
+    own motor command and activates the glutes <em>before or at the same time as</em> the arm starts to move. EMG should show glute
+    activity beginning <em>before</em> any sensory signal of imbalance could have arrived — an <strong>anticipatory postural
+    adjustment</strong>. If the glutes fired only after the tip, the system would be feedback-driven.</p></div></details>
+  </div>
+
+  <h2 id="check">7. Check yourself</h2>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">Signal-dependent noise predicts that people will…</div>
+    <button class="opt">move as fast as possible to reduce time spent near errors</button>
+    <button class="opt">plan movements that minimise force, because larger forces produce more variable outcomes</button>
+    <button class="opt">use maximal muscle stiffness to stop noise</button>
+    <button class="opt">rely only on visual feedback</button>
+    <div class="why"><strong>Why:</strong> noise scales with command size, so the low-force plan is the accurate plan. Stiffening
+    (option 3) raises force and therefore noise — the mechanism behind one account of choking.</div>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="q">Why is a short stick harder to balance than a long one?</div>
+    <button class="opt">Short sticks are heavier at the tip</button>
+    <button class="opt">The cerebellum can't predict short objects</button>
+    <button class="opt">Short sticks produce more signal-dependent noise</button>
+    <button class="opt">They tip faster, so feedback delays eat a larger share of the time available to correct</button>
+    <div class="why"><strong>Why:</strong> balancing is mostly feedback-driven; the stick's tipping time grows with its length, and
+    a fixed delay is fatal when tipping time is short. Figure 2 shows it directly.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">"Fifty dollars now" beats "a hundred in a month" for someone with steep temporal discounting. In movement, the
+    same principle predicts…</div>
+    <button class="opt">faster movements toward more valuable targets, because slowness delays reward</button>
+    <button class="opt">slower movements toward valuable targets to avoid errors</button>
+    <button class="opt">no effect of reward on movement speed</button>
+    <button class="opt">choking whenever reward is present</button>
+    <div class="why"><strong>Why:</strong> discounting makes time costly — every extra millisecond is an opportunity cost — so value
+    invigorates movement. Choking is the special case of <em>rare, large</em> rewards.</div>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">Writing your name with your foot still looks like your handwriting. This shows that…</div>
+    <button class="opt">the foot and hand share muscles</button>
+    <button class="opt">handwriting is stored in the spinal cord</button>
+    <button class="opt">motor goals are represented independently of the specific movements that achieve them</button>
+    <button class="opt">signal-dependent noise is the same for every limb</button>
+    <div class="why"><strong>Why:</strong> the shapes (goal) transfer across effectors; the muscles don't. Goals sit above movements
+    in a hierarchy.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  function setup(cv, H) {
+    const W = cv.clientWidth || 600; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + "px";
+    const c = cv.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    return { c, W, H };
+  }
+
+  // ---------- Figure 2: delayed stick balancing ----------
+  const st = document.getElementById("stCanvas"), sL = document.getElementById("stLen"), sD = document.getElementById("stDel"), sOut = document.getElementById("stOut");
+  let run = null, raf = 0;
+  function startStick() {
+    const L = +sL.value, delay = +sD.value / 1000, dt = 0.0005, g = 9.81, a = g / L;
+    const n = Math.round(delay / dt), hist = new Array(n + 1).fill([0.02, 0]);
+    run = { L, a, kp: 2 * a, kd: 2 * Math.sqrt(a), dt, n, hist, th: 0.02, w: 0, t: 0, fell: null };
+    cancelAnimationFrame(raf); tick();
+  }
+  function stepSim(r, seconds) {
+    const steps = Math.round(seconds / r.dt);
+    for (let i = 0; i < steps && r.fell === null; i++) {
+      const [thd, wd] = r.hist[r.hist.length - 1 - r.n];
+      const acc = r.a * r.th - (r.kp * thd + r.kd * wd);
+      r.w += acc * r.dt; r.th += r.w * r.dt; r.t += r.dt;
+      r.hist.push([r.th, r.w]); if (r.hist.length > r.n + 2) r.hist.shift();
+      if (Math.abs(r.th) > Math.PI / 4) r.fell = r.t;
+    }
+  }
+  function drawStick() {
+    const { c, W, H } = setup(st, 240);
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), rose = SG.css("--rose");
+    const baseX = W / 2, baseY = 210, px = 140 * run.L / 1.5 + 30;
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(20, baseY); c.lineTo(W - 20, baseY); c.stroke();
+    c.fillStyle = ink; c.fillRect(baseX - 22, baseY, 44, 8);
+    const th = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, run.th));
+    c.strokeStyle = run.fell === null ? acc : rose; c.lineWidth = 6; c.lineCap = "round";
+    c.beginPath(); c.moveTo(baseX, baseY); c.lineTo(baseX + Math.sin(th) * px * 1.2, baseY - Math.cos(th) * px * 1.2); c.stroke();
+    c.font = "12px sans-serif"; c.fillStyle = ink; c.fillText(`t = ${run.t.toFixed(2)} s`, 24, 24);
+  }
+  function tick() {
+    stepSim(run, 1 / 60);
+    drawStick();
+    if (run.fell !== null) { sOut.textContent = `Fell after ${run.fell.toFixed(2)} s — the correction keeps arriving too late.`; return; }
+    if (run.t >= 4) { sOut.textContent = "Balanced for 4 s — the stick tips slowly enough for delayed feedback to keep up."; return; }
+    sOut.textContent = "Balancing…"; raf = requestAnimationFrame(tick);
+  }
+  [sL, sD].forEach(e => e.addEventListener("input", startStick));
+  document.getElementById("stGo").onclick = startStick;
+  document.addEventListener("themechange", () => run && drawStick());
+  startStick();
+
+  // ---------- Figure 4: signal-dependent noise ----------
+  const sd = document.getElementById("sdCanvas"), sdF = document.getElementById("sdF"), sdOut = document.getElementById("sdOut");
+  let pts = [];
+  const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function throwPts() { pts = Array.from({ length: 200 }, () => [randn(), randn()]); drawSd(); }
+  function drawSd() {
+    const { c, W, H } = setup(sd, 240);
+    const F = +sdF.value, sigma = 0.6 * F, scale = 6, cx = W / 2, cy = 120, R = 4; // target radius 4 mm
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent-2"), gold = SG.css("--gold");
+    c.strokeStyle = gold; c.lineWidth = 2.5; c.beginPath(); c.arc(cx, cy, R * scale, 0, 2 * Math.PI); c.stroke();
+    let hits = 0; c.fillStyle = acc; c.globalAlpha = 0.6;
+    pts.forEach(([a, b]) => { const x = a * sigma, y = b * sigma; if (x * x + y * y <= R * R) hits++; c.beginPath(); c.arc(cx + x * scale, cy + y * scale, 2.6, 0, 2 * Math.PI); c.fill(); });
+    c.globalAlpha = 1; c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("target: 4 mm radius", 24, 24);
+    sdOut.textContent = `noise SD = ${sigma.toFixed(1)} mm · hits: ${hits} of 200 (${(hits / 2).toFixed(0)}%)`;
+  }
+  sdF.addEventListener("input", drawSd); document.getElementById("sdAgain").onclick = throwPts;
+
+  // ---------- Figure 5: gait energy ----------
+  const gt = document.getElementById("gtCanvas"), gV = document.getElementById("gtV"), gOut = document.getElementById("gtOut");
+  const Cw = v => 2.0 + 3.6 * (v - 1.3) ** 2, Cr = () => 3.8;
+  function drawGt() {
+    const { c, W, H } = setup(gt, 230);
+    const X = v => 50 + (v - 0.6) / 2.6 * (W - 70), Y = e => 200 - (e - 1.5) / 5 * 180;
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), gold = SG.css("--gold");
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(50, 15); c.lineTo(50, 200); c.lineTo(W - 20, 200); c.stroke();
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("energy per metre", 56, 20); c.fillText("speed (m/s) →", W - 100, 220);
+    const curve = (f, col) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); for (let v = 0.6; v <= 3.2; v += 0.02) { const y = Y(Math.min(f(v), 6.5)); v === 0.6 ? c.moveTo(X(v), y) : c.lineTo(X(v), y); } c.stroke(); };
+    curve(Cw, acc); curve(Cr, tea);
+    c.fillStyle = acc; c.fillText("walking", X(0.75), Y(Cw(0.75)) - 8); c.fillStyle = tea; c.fillText("running", X(2.9), Y(3.8) - 8);
+    const v = +gV.value; c.strokeStyle = gold; c.lineWidth = 2; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(v), 15); c.lineTo(X(v), 200); c.stroke(); c.setLineDash([]);
+    const w = Cw(v), r = Cr(v);
+    gOut.textContent = `walking ${w.toFixed(2)} vs running ${r.toFixed(2)} (arbitrary units per metre) → ${w < r ? "walk" : "run"} is cheaper`;
+  }
+  gV.addEventListener("input", drawGt);
+
+  // ---------- Figure 6: temporal discounting ----------
+  const td = document.getElementById("tdCanvas"), tK = document.getElementById("tdK"), tOut = document.getElementById("tdOut");
+  function drawTd() {
+    const { c, W, H } = setup(td, 220);
+    const k = +tK.value, X = d => 50 + d / 60 * (W - 70), Y = v => 190 - v / 100 * 170;
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), gold = SG.css("--gold"), rose = SG.css("--rose");
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(50, 15); c.lineTo(50, 190); c.lineTo(W - 20, 190); c.stroke();
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("present value", 56, 20); c.fillText("delay (days) →", W - 100, 210);
+    c.strokeStyle = gold; c.setLineDash([5, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(50, Y(50)); c.lineTo(W - 20, Y(50)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = gold; c.fillText("50 now", W - 70, Y(50) - 6);
+    c.strokeStyle = acc; c.lineWidth = 3; c.beginPath(); for (let d = 0; d <= 60; d += 0.5) { const y = Y(100 / (1 + k * d)); d ? c.lineTo(X(d), y) : c.moveTo(X(d), y); } c.stroke();
+    const v30 = 100 / (1 + k * 30);
+    c.fillStyle = rose; c.beginPath(); c.arc(X(30), Y(v30), 5, 0, 2 * Math.PI); c.fill();
+    tOut.textContent = `A hundred in 30 days is worth ${v30.toFixed(1)} now → ${Math.abs(v30 - 50) < 0.5 ? "indifferent" : v30 > 50 ? "wait for the hundred" : "take the fifty"}`;
+  }
+  tK.addEventListener("input", drawTd);
+
+  throwPts();
+  [drawSd, drawGt, drawTd].forEach(f => { document.addEventListener("themechange", f); window.addEventListener("resize", f); f(); });
+});
+</script>
+</body>
+</html>

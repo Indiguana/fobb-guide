@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive control · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cognitive-control">
+<main>
+
+  <div class="eyebrow">Part VIII · Attention, control &amp; consciousness</div>
+  <h1>Cognitive control</h1>
+  <p class="subtitle">A man with a 97th-percentile IQ who can describe exactly what he should do, and doesn't do it. Guest
+  lecture by Prof. David Badre: what prefrontal cortex adds, how it biases the Stroop task without a homunculus, how it
+  watches for its own mistakes, and why control is something we choose to pay for.</p>
+
+  <div data-toc></div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>Cognitive control</strong> — mechanisms for guiding thought and action based on internal representations of goals, plans
+        and broader context. "How we get things done." Supported by <strong>prefrontal cortex</strong>, one of the last structures to mature
+        (plastic into the early-to-mid 20s).</li>
+      <li><strong>Frontal dysexecutive syndrome:</strong> normal motor function, vocabulary, language, semantic and episodic knowledge, perception,
+        often normal IQ — yet devastating deficits in organising and controlling behaviour (Penfield's sister's dinner; patient EVR).</li>
+      <li><strong>Knowledge–action dissociation:</strong> control is separate from having goals or being able to act. On the <strong>Wisconsin
+        Card Sorting Task</strong>, patients <strong>perseverate</strong> — keep sorting by the old rule — while saying it's wrong.</li>
+      <li><strong>Automatic</strong> behaviour: habitual, obligatory, rapid, cue-driven. <strong>Controlled</strong>: internally guided, slow,
+        deliberative, goal-consistent. <strong>Task-switching cost</strong>: slower and less accurate right after switching task.</li>
+      <li><strong>Guided Activation Model</strong> (Stroop): PFC holds the task context ("name the colour") in working memory and <em>biases</em>
+        the weaker colour pathway so it beats the stronger word pathway. No homunculus needed.</li>
+      <li><strong>Abstract rules in PFC:</strong> DLPFC neurons code "match" vs "non-match" whatever cue signalled it, during the delay.</li>
+      <li><strong>Hierarchical control:</strong> goal &rarr; subgoal &rarr; movement (make coffee &rarr; add sugar &rarr; reach for spoon); more abstract
+        rules sit more rostrally (frontward) in PFC.</li>
+      <li><strong>Monitoring</strong> is separate from implementation: <strong>error monitoring</strong> (post-error slowing; the
+        <strong>ERN</strong>, a medial-frontal negativity ~100 ms after an error), <strong>conflict monitoring</strong> (ACC), outcome monitoring.</li>
+      <li><strong>Motivation:</strong> <strong>akinetic mutism</strong> — can act when prompted, doesn't initiate. <strong>Expected value of
+        control (EVC)</strong>: expected outcome discounted by the cost of control. More reward &rarr; more control invested.</li>
+    </ul>
+  </div>
+
+  <h2 id="what">1. What is cognitive control?</h2>
+  <p>Most of what you do in a day isn't reflex and isn't habit: you hold a goal ("finish the lab report before dinner"), keep it active
+  against distractions, break it into steps, switch between them, notice when you've gone wrong. Cognitive control is the set of mechanisms
+  that guide thought and action from internal representations of goals, plans and context — <strong>how we get things done</strong>.</p>
+
+  <p>It is closely tied to <strong>prefrontal cortex (PFC)</strong>. Today the popular view is that PFC does "all higher cognition". A
+  century ago the opposite view was respectable. William James (1890): the frontal lobes "have no definite functions… neither stimulation
+  nor excision of the prefrontal lobes produces any symptoms whatever". Hebb (1945): intellectual deficits need not follow frontal
+  excision. James called it a puzzle, Teuber a riddle, Luria a paradox. The resolution: PFC damage spares the abilities ordinary tests
+  measure, and breaks the ability to <em>use</em> them.</p>
+
+  <h2 id="dysexecutive">2. Frontal dysexecutive syndrome</h2>
+  <div class="grid2">
+    <div class="box defn"><span class="label">Spared</span><ul style="margin-bottom:0"><li>Motor function</li><li>Vocabulary and language</li>
+      <li>Semantic and episodic knowledge</li><li>Higher and lower perception</li><li>IQ often in the normal range</li></ul></div>
+    <div class="box warn"><span class="label">Broken</span><p style="margin-bottom:0">Devastating deficits in the <strong>organisation and
+      control of behaviour</strong> — planning, sequencing, switching, following through.</p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box example"><span class="label">Case 1 — Penfield's sister (1935)</span>
+      <p style="margin-bottom:0">A 43-year-old woman with recurring seizures; a large part of her right frontal lobe was removed. She kept her
+      intellect and charm — she thanked a visiting professor "so perfectly and with so much courtesy" that he wondered what the frontal lobe was
+      for. But she felt she did "a series of very stupid things". Given a whole day to prepare a dinner party — something she'd once done with
+      ease — she was found in the kitchen at the appointed hour with the food all there, a couple of things on the stove, the salad not made,
+      the meat not started, distressed and confused. Every component skill was intact. Coordinating them toward the goal wasn't.</p></div>
+    <div class="box example"><span class="label">Case 2 — EVR (Damasio, 1986)</span>
+      <p style="margin-bottom:0">A 44-year-old accountant; a frontal tumour was removed with much of his medial and ventral frontal cortex.
+      Normal neuropsychology, including the Wisconsin Card Sorting Task; intelligence in the 97th–99th percentile; fluent, knowledgeable
+      conversation. His life fell apart: lost his job, lost his savings in a risky scheme, divorced, remarried, divorced again. He could
+      <em>articulate</em> goals but not follow them through.</p></div>
+  </div>
+
+  <p>Two more signs: <strong>imitation behaviour</strong> (copying the examiner's gestures without being asked) and <strong>utilisation
+  behaviour</strong> (picking up and using any object within reach — put a pair of glasses on the table and the patient puts them on, even if
+  already wearing some). Behaviour is captured by whatever cue is in front of them rather than guided by their own goals.</p>
+
+  <h2 id="knowledge-action">3. Knowing is not doing</h2>
+  <div class="box key"><span class="label">Knowledge–action dissociation</span><p style="margin-bottom:0">Cognitive control is a separate
+    function from having goals or taking actions. Knowing a rule isn't enough to act on it, and being able to perform an action doesn't mean you
+    can control when and how it's done.</p></div>
+
+  <h3 id="wcst">The Wisconsin Card Sorting Task</h3>
+  <p>Sort cards by a rule — colour, shape or number. The experimenter only says "right" or "wrong". After about 10 correct trials the rule
+  changes without warning. Count how many trials before the patient shifts.</p>
+  <div class="box defn"><span class="label">Perseveration</span><p style="margin-bottom:0">Continuing to apply a response or rule after it has
+    stopped being appropriate. Frontal patients keep sorting by colour after the rule has changed — and some can tell you, while doing it, that
+    their response is wrong. Young children perseverate in the same way, consistent with PFC maturing last.</p></div>
+  <p>What that reveals: the patient <em>has</em> the knowledge (the rule changed; colour is wrong) and <em>has</em> the action (they can sort by
+  shape). What's missing is the control that lets the new knowledge override the old, practised response. The lecture's water-fountain case
+  says the same thing: told "Don't drink any water; don't go near the water fountain", a patient was found drinking at the fountain minutes
+  later — and repeated the instruction word for word when asked.</p>
+
+  <h3 id="multiple-demand">The multiple-demand system</h3>
+  <p>Control isn't confined to one spot. A distributed <strong>fronto-parietal network</strong> — the <strong>multiple-demand system</strong>
+  (John Duncan) — activates for most "difficult" tasks, whatever the domain, and a similar pattern relates to general/fluid intelligence. The
+  ability to control behaviour is linked to these distributed fronto-parietal systems.</p>
+
+  <h2 id="automatic">4. Automatic vs controlled behaviour</h2>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Automatic</th><th>Controlled</th></tr></thead>
+    <tbody>
+      <tr><td>Habitual, obligatory, rapid, <strong>cue-driven</strong></td><td>Internally guided, slow, deliberative</td></tr>
+      <tr><td>Often independent of broader goals</td><td>Consistent with goals and broader context</td></tr>
+      <tr><td>Reading a word you look at</td><td>Naming the ink colour of that word instead</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tiny muted">The lecture adds a caution: this dichotomy is likely misleading — behaviour sits on a continuum, and the Guided Activation
+  Model below shows how "automatic" can just mean "stronger pathway".</p>
+
+  <h3 id="switching">Multitasking and task switching</h3>
+  <p>Multitasking is everywhere — in one survey, 55% of respondents used their phone while driving and 12% in the shower. We are bad at it, and
+  people who think they are good at it are the worst. The lab version is <strong>task switching</strong>: digits appear one at a time; on some
+  trials you judge even vs odd, on others less-than-5 vs 5-or-more.</p>
+  <div class="box defn"><span class="label">Task-switching cost</span><p style="margin-bottom:0">Responses are slower (and more error-prone) on
+    trials where the task changes than on trials where it repeats, even when you know the switch is coming. The cost reflects reconfiguring the
+    active task set — loading the new rule, suppressing the old.</p></div>
+
+  <h2 id="gam">5. The Guided Activation Model of Stroop</h2>
+  <p>To explain control without invoking a "little person in the head" deciding things (the <strong>homunculus problem</strong>), Cohen and
+  colleagues built a small network. Two pathways run from input to response: <strong>word reading</strong> (strong, well-practised connections)
+  and <strong>colour naming</strong> (weaker connections). Both feed the same response units. A layer of <strong>task-context units</strong> —
+  the PFC — holds the current task ("name the colour") in working memory and sends extra activation to the hidden units of the task-relevant
+  pathway. Its connection weights can be learned.</p>
+
+  <p>Take the study-guide example: the word <strong>GREEN</strong> printed in <strong>red</strong> ink, goal: name the ink. The word pathway pushes
+  hard toward "green"; the colour pathway pushes weakly toward "red". Without help, "green" wins. PFC's "colour task" unit adds input to the
+  colour pathway, so "red" wins — but only after a fight, which is the Stroop slowdown.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · Run the Guided Activation Model</div>
+    <canvas id="gaCanvas" style="width:100%;display:block" aria-label="Network diagram with word and colour pathways and PFC bias"></canvas>
+    <div class="controls">
+      <label>Trial
+        <select id="gaTrial"><option value="incongruent">GREEN in red ink (incongruent)</option><option value="congruent">RED in red ink (congruent)</option><option value="neutral">XXXX in red ink (neutral)</option></select></label>
+      <label>Task
+        <select id="gaTask"><option value="colour">name the ink colour</option><option value="word">read the word</option></select></label>
+      <label>PFC task bias
+        <input type="range" id="gaG" min="0" max="2" step="0.05" value="1" data-out="gaGv" data-dp="2">
+        <span class="val" id="gaGv"></span></label>
+    </div>
+    <div class="out" id="gaOut"></div>
+    <div class="caption">Model: hidden units are sigmoid; the word pathway has a strong connection (5), the colour pathway a weak one (2.2); both
+    hidden layers have a resting bias of &minus;4 so they need input; PFC adds 4 &times; bias to the task-relevant pathway; the response is whichever
+    of "red"/"green" gets more total input, and reaction time is 350 ms + 40 &divide; (the margin of victory). What to notice: at bias 1, congruent is
+    375 ms, neutral 394 ms, incongruent 586 ms — the Stroop effect emerges from the pathway strengths. Drag the bias down to 0.5 and the model
+    says "green": the frontal-patient error. Switch to "read the word" and conflict hardly matters (397 ms) — reading is the strong pathway, so
+    the ink barely interferes. That asymmetry is the classic Stroop asymmetry.</div>
+  </div>
+
+  <h3 id="rules">Abstract rules in single PFC neurons</h3>
+  <div class="guided">
+    <div class="g-head"><span class="tag">Experiment</span>How do you show a neuron codes a <em>rule</em>, not a cue?</div>
+    <div class="g-body"><p>Monkeys see a sample picture, then a cue telling them the rule, then after a delay a test picture. Rule "match": release
+    a lever if the test is the <em>same</em> as the sample. Rule "non-match": release if it's <em>different</em>. Wallis, Anderson &amp; Miller
+    recorded DLPFC neurons. Why use <strong>two different cues for each rule</strong>, and why measure activity <strong>during the delay</strong>
+    after the cue disappears?</p></div>
+    <details class="step"><summary>Step 1 — What would a cue-coding neuron do?</summary><div><p>If a neuron just responded to the cue's
+    sensory features (a drop of juice, a tone), it would fire differently to the two cues even when they mean the same rule.</p></div></details>
+    <details class="step"><summary>Step 2 — Two cues per rule</summary><div><p>Each rule was signalled by two physically unrelated cues (for
+    example a juice drop or a low tone = "match"; no juice or a high tone = "non-match"). A neuron that fires the same for both "match" cues and
+    differently for "non-match" cues is coding the <strong>meaning</strong> — the abstract rule — not the cue. Varying the sample objects shows it
+    isn't coding the objects either.</p></div></details>
+    <details class="step"><summary>Step 3 — The delay</summary><div><p>Once the cue is gone there's no sensory input left to respond to. Activity
+    that persists through the delay and still distinguishes the rules is the rule being <em>held in working memory</em> until it's needed —
+    exactly what the Guided Activation Model says PFC does.</p></div></details>
+    <details class="step"><summary>Result &amp; takeaway</summary><div><p>Many DLPFC cells coded the abstract match/non-match rule, insensitive to
+    cue type or objects, during the delay. The design logic — two cues per meaning, measure after the stimulus is gone — is the transferable
+    part: it separates <em>representing a rule</em> from <em>responding to a stimulus</em>.</p></div></details>
+  </div>
+
+  <h2 id="hierarchy">6. Hierarchical control</h2>
+  <p>Actions are organised in levels of contextual contingency: an overall goal sets which subgoals make sense, and each subgoal sets which
+  movements make sense.</p>
+  <div class="scroll-x"><table class="tight">
+    <thead><tr><th>Level</th><th>Making coffee</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Overall goal</strong></td><td>Make a cup of coffee</td></tr>
+      <tr><td><strong>Subgoal</strong></td><td>Add sugar (or: grind beans, boil water)</td></tr>
+      <tr><td><strong>Individual movement</strong></td><td>Reach for and grasp the spoon</td></tr>
+    </tbody>
+  </table></div>
+  <p>The same movement (grasp the spoon) can serve different subgoals (sugar, stirring), and the same subgoal different goals (coffee, tea) —
+  which is why control has to be hierarchical. In the brain, the frontal lobes show a <strong>rostro-caudal</strong> organisation: more abstract
+  rules engage more rostral (front) PFC, more concrete action selection more caudal regions near motor cortex (consistent fMRI differences, some
+  lesion evidence). The motor-goal hierarchy in <a href="action.html#goals">Ch. 17</a> is the same idea.</p>
+
+  <h2 id="monitoring">7. Monitoring</h2>
+  <p>Control is <strong>closed-loop</strong>: a comparator checks the current state against the goal and adjusts. <strong>Action slips</strong>
+  — a mismatch between intended and emitted action (pouring orange juice into your coffee) — show that monitoring is somewhat separate from
+  implementation: you notice the slip, so something was watching. Three things are monitored:</p>
+
+  <h3 id="ern">Error monitoring and the ERN</h3>
+  <p>After an error, people slow down on the next trial (<strong>post-error slowing</strong>). And EEG shows a signature of the error itself: the
+  <strong>error-related negativity (ERN)</strong>, a sharp negative deflection over medial frontal regions within about 100–130 ms of an error —
+  before any feedback, often before the person could report the error.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · The ERN (schematic)</div>
+    <svg viewBox="0 0 640 240" role="img" aria-label="EEG waveform after correct and incorrect responses; a large negative dip follows errors">
+      <line x1="60" y1="120" x2="610" y2="120" stroke="var(--ink-mute)"/>
+      <line x1="150" y1="20" x2="150" y2="220" stroke="var(--gold)" stroke-dasharray="4 4"/>
+      <text x="155" y="32" font-size="11.5" fill="var(--gold)">response</text>
+      <text x="40" y="60" font-size="11" fill="var(--ink-soft)">−</text><text x="40" y="190" font-size="11" fill="var(--ink-soft)">+</text>
+      <text x="335" y="232" text-anchor="middle" font-size="12" fill="var(--ink-soft)">time after response →  (negative plotted up, as in the slides' convention)</text>
+      <path d="M60 120 C110 118 140 122 150 120 C170 110 190 112 210 115 C240 122 270 125 300 122 C360 118 450 120 610 120" fill="none" stroke="var(--accent-2)" stroke-width="3"/>
+      <path d="M60 120 C110 118 140 122 150 120 C165 90 180 45 210 42 C240 45 255 110 280 140 C310 160 360 135 610 121" fill="none" stroke="var(--rose)" stroke-width="3"/>
+      <text x="215" y="36" font-size="12" fill="var(--rose)" font-weight="700">ERN ≈ 100 ms</text>
+      <text x="470" y="110" font-size="12" fill="var(--accent-2)">correct</text><text x="470" y="140" font-size="12" fill="var(--rose)">error</text>
+    </svg>
+    <div class="caption">Schematic, not recorded data. What to notice: after correct responses (teal) the medial-frontal signal stays near baseline;
+    after errors (pink) there is a large negative peak about 100 ms after the response. The brain registers "that was wrong" faster than you can
+    say it.</div>
+  </div>
+
+  <h3 id="conflict">Conflict monitoring and the ACC</h3>
+  <p>Control is needed to the extent that conflict arises between alternatives. Add a node to the Guided Activation Model that measures how much
+  the response units compete, and have it turn up PFC's bias when competition is high. That function is attributed to the <strong>anterior
+  cingulate cortex (ACC)</strong> (Botvinick et al., 2001).</p>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Experiment</span>Maintaining a rule vs monitoring conflict</div>
+    <div class="g-body"><p>An fMRI Stroop study separated two moments on each trial: the <strong>instruction</strong> ("this trial: name the
+    colour") and, a few seconds later, the <strong>word</strong> itself (congruent or incongruent). Predict DLPFC and ACC activity in each period.</p></div>
+    <details class="step"><summary>Answer</summary><div><p><strong>DLPFC responded to the instruction</strong> (more for the harder colour-naming
+    instruction) but not to whether the later word conflicted. <strong>ACC responded to conflict</strong> — incongruent words — but not to the
+    instruction. Separating the periods dissociates two functions: DLPFC <em>maintains the rule</em> (the task context of the Guided Activation
+    Model); ACC <em>detects response conflict</em> and signals that more control is needed. A double dissociation in time.</p></div></details>
+  </div>
+
+  <h3>Outcome monitoring</h3>
+  <p>The third kind: evaluating whether the current circumstances and control policy are paying off — which leads to motivation.</p>
+
+  <h2 id="motivation">8. Motivation and the cost of control</h2>
+  <p>We don't just control our actions; we do so because we want to.</p>
+  <div class="box defn"><span class="label">Akinetic mutism</span><p style="margin-bottom:0">After damage to medial frontal regions (including
+    ACC), patients lie awake, eyes open and tracking, but rarely move or speak spontaneously. Prompted — asked a question, handed a cup — they can
+    answer or drink. The gap between what they <em>can</em> do when prompted and what they <em>do</em> unprompted separates the <strong>ability to
+    act</strong> from the <strong>motivation to initiate</strong> action. It is the knowledge–action dissociation one level further back.</p></div>
+
+  <p>Control is costly. In the <strong>demand selection task</strong> (Kool et al., 2010), people choose between two decks of trials, one
+  requiring more task switching; they learn to avoid the demanding deck without being told. And <strong>incentives modulate control</strong>:
+  paying for performance enhances the control component — so control isn't all-or-none, it's something you dial up when it's worth it.</p>
+
+  <div class="box defn"><span class="label">Expected value of control (EVC)</span><p style="margin-bottom:0">(Shenhav, Botvinick &amp; Cohen.) The
+    value of exerting a given amount of control = the <strong>expected outcome</strong> (reward &times; how likely that control makes success)
+    <strong>discounted by the cost of control</strong>, which grows with how intense the control signal is. dACC monitors the situation and chooses
+    the control level with the highest EVC.</p></div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 3 · How much control is worth paying for?</div>
+    <canvas id="evcCanvas" style="width:100%;display:block" aria-label="EVC curve over control intensity, with optimum marked"></canvas>
+    <div class="controls">
+      <label>Reward for success
+        <input type="range" id="evcR" min="0.5" max="10" step="0.5" value="4" data-out="evcRv" data-dp="1">
+        <span class="val" id="evcRv"></span></label>
+      <label>Task difficulty
+        <input type="range" id="evcD" min="0.2" max="2" step="0.1" value="1" data-out="evcDv" data-dp="1">
+        <span class="val" id="evcDv"></span></label>
+    </div>
+    <div class="out" id="evcOut"></div>
+    <div class="caption">Model: probability of success rises with control intensity $u$ along an S-curve centred on the task's difficulty,
+    $P(u) = 1/(1 + e^{-3(u - d)})$; cost of control grows as $u^2$. EVC$(u) = R \cdot P(u) - u^2$ (orange); the gold dot is the best level of
+    control. What to notice: with difficulty fixed at 1, raising the reward from 1 to 4 to 8 moves the optimal control from about 0.09 to 1.27 to
+    1.57, and predicted success from 6% to 69% to 85%. That answers the study guide's prediction question: <strong>more reward, same difficulty
+    &rarr; more control invested &rarr; better performance</strong>. At small rewards, the model gives up — control isn't worth it.</div>
+  </div>
+
+  <h2 id="problems">9. Problems</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Why can a frontal patient ace an IQ test and fail at life?</div>
+    <div class="g-body"><p>Use EVR to explain how someone can score at the 97th–99th percentile on intelligence, language and memory tests yet be
+    unable to organise their day.</p></div>
+    <details class="step"><summary>Step 1 — What do the tests supply?</summary><div><p>Structure. The examiner sets the goal, says when to start
+    and stop, presents one problem at a time, and removes distractions. The patient never has to generate or maintain a goal of their own.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>Those tests measure stored abilities (knowledge, reasoning, memory) under external control.
+    Real life demands <strong>internal</strong> control: setting goals, holding them against distraction, breaking them into subgoals, switching,
+    noticing errors. That is what PFC damage removes — knowledge and action are intact, control is not. Penfield's sister's dinner party is the
+    same: every dish was within her skill; coordinating them in time wasn't.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Predict the EVC result</div>
+    <div class="g-body"><p>Participants do a hard task-switching block for 1 cent per correct trial, then the same block for 10 cents. Difficulty
+    doesn't change. What does EVC predict for accuracy, switch costs and effort ratings?</p></div>
+    <details class="step"><summary>Answer</summary><div><p>Higher reward raises the expected outcome of exerting control, so the optimal control
+    intensity rises (Figure 3). Predict higher accuracy, smaller switch costs and higher reported effort in the 10-cent block. If participants
+    did <em>not</em> improve, it would suggest they were already at maximum control — or that control was too costly to raise.</p></div></details>
+  </div>
+
+  <h2 id="check">10. Check yourself</h2>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">In the Guided Activation Model, why is colour naming slowed by an incongruent word but word reading barely slowed by an
+    incongruent ink colour?</div>
+    <button class="opt">PFC only connects to the word pathway</button>
+    <button class="opt">Colours are processed after words in a serial pipeline</button>
+    <button class="opt">The word pathway has stronger connections, so it interferes with colour naming; the weak colour pathway hardly interferes with reading</button>
+    <button class="opt">The ACC blocks colour information</button>
+    <div class="why"><strong>Why:</strong> asymmetric pathway strength (from practice) produces the asymmetric interference. PFC biases whichever
+    pathway the task needs; it's needed most when the task uses the weaker one.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">After a rule change in the WCST, a patient keeps sorting by colour and says "I know this is wrong." This shows…</div>
+    <button class="opt">perseveration — a dissociation between knowing the rule and controlling behaviour</button>
+    <button class="opt">a loss of colour vision</button>
+    <button class="opt">a memory deficit for the feedback</button>
+    <button class="opt">low intelligence</button>
+    <div class="why"><strong>Why:</strong> they remember the feedback and know the rule; the old response still wins. That is the
+    knowledge–action dissociation.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">The ERN is…</div>
+    <button class="opt">a positive wave over occipital cortex after correct responses</button>
+    <button class="opt">a medial-frontal negativity within ~100–130 ms after errors, larger than after correct responses</button>
+    <button class="opt">the BOLD response in ACC to instructions</button>
+    <button class="opt">the slowing on switch trials</button>
+    <div class="why"><strong>Why:</strong> error-related negativity — negative, medial frontal, fast, error-specific. Switch costs (option 4)
+    and post-error slowing are behavioural, not EEG.</div>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="q">A patient never speaks spontaneously, but answers correctly when asked. Best label and interpretation?</div>
+    <button class="opt">Broca's aphasia — loss of speech production</button>
+    <button class="opt">Locked-in syndrome — paralysis</button>
+    <button class="opt">Perseveration — can't switch tasks</button>
+    <button class="opt">Akinetic mutism — ability intact, motivation to initiate lost</button>
+    <div class="why"><strong>Why:</strong> prompted speech is fine, so the language and motor systems work (unlike aphasia or locked-in).
+    What's lost is initiating action — motivation.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  const sig = x => 1 / (1 + Math.exp(-x));
+  function setup(cv, H) {
+    const W = cv.clientWidth || 600; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + "px";
+    const c = cv.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    return { c, W, H };
+  }
+
+  // ---------- Figure 1: Guided Activation Model ----------
+  const ga = document.getElementById("gaCanvas"), gT = document.getElementById("gaTrial"), gK = document.getElementById("gaTask"), gG = document.getElementById("gaG"), gOut = document.getElementById("gaOut");
+  function model(g, trial, task) {
+    const tc = task === "colour" ? 1 : 0, tw = 1 - tc;
+    const hc = sig(2.2 - 4 + 4 * g * tc);                     // colour pathway, ink = red
+    const hw = trial === "neutral" ? 0 : sig(5 - 4 + 4 * g * tw); // word pathway
+    const red = hc + (trial === "congruent" ? hw : 0), green = trial === "incongruent" ? hw : 0;
+    const d = red - green;
+    return { hc, hw, red, green, resp: d > 0 ? "red" : "green", rt: 350 + 40 / Math.max(Math.abs(d), 1e-3) };
+  }
+  function drawGa() {
+    const { c, W } = setup(ga, 280);
+    const m = model(+gG.value, gT.value, gK.value);
+    const ink = SG.css("--ink-mute"), txt = SG.css("--ink"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), vio = SG.css("--accent-3"), gold = SG.css("--gold");
+    const node = (x, y, label, a, col) => { c.globalAlpha = 0.25 + 0.75 * Math.min(1, a); c.fillStyle = col; c.beginPath(); c.arc(x, y, 22, 0, 2 * Math.PI); c.fill(); c.globalAlpha = 1; c.fillStyle = txt; c.font = "12px sans-serif"; c.textAlign = "center"; c.fillText(label, x, y + 38); };
+    const link = (x1, y1, x2, y2, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+    const xIn = W * 0.15, xH = W * 0.45, xOut = W * 0.78;
+    const wordLabel = gT.value === "incongruent" ? "word: GREEN" : gT.value === "congruent" ? "word: RED" : "word: XXXX";
+    link(xIn, 70, xH, 70, 6, ink); link(xIn, 190, xH, 190, 2, ink);
+    link(xH, 70, xOut, gT.value === "congruent" ? 190 : 70, 3, ink); link(xH, 190, xOut, 190, 3, ink);
+    link(W * 0.45, 250, xH, gK.value === "colour" ? 212 : 92, 1 + 3 * +gG.value, vio);
+    node(xIn, 70, wordLabel, gT.value === "neutral" ? 0.2 : 1, ink);
+    node(xIn, 190, "ink: red", 1, ink);
+    node(xH, 70, "word pathway", m.hw, tea);
+    node(xH, 190, "colour pathway", m.hc, acc);
+    node(xOut, 70, `"green" ${m.green.toFixed(2)}`, m.green, tea);
+    node(xOut, 190, `"red" ${m.red.toFixed(2)}`, m.red / 1.5, acc);
+    c.fillStyle = vio; c.textAlign = "left"; c.font = "bold 12px sans-serif"; c.fillText(`PFC: "${gK.value === "colour" ? "name colour" : "read word"}"`, W * 0.45 + 8, 268);
+    c.textAlign = "start";
+    const correct = gK.value === "colour" ? "red" : (gT.value === "incongruent" ? "green" : "red");
+    gOut.textContent = `Response: "${m.resp}" ${m.resp === correct ? "✓" : "✗ error"} · RT ≈ ${m.rt.toFixed(0)} ms`;
+  }
+  [gT, gK].forEach(e => e.addEventListener("change", drawGa)); gG.addEventListener("input", drawGa);
+
+  // ---------- Figure 3: EVC ----------
+  const ev = document.getElementById("evcCanvas"), eR = document.getElementById("evcR"), eD = document.getElementById("evcD"), eOut = document.getElementById("evcOut");
+  function drawEvc() {
+    const { c, W } = setup(ev, 230);
+    const R = +eR.value, d = +eD.value, P = u => sig(3 * (u - d)), E = u => R * P(u) - u * u;
+    let best = 0, bu = 0; for (let u = 0; u <= 3.0001; u += 0.01) { const v = E(u); if (v > best || u === 0) { if (u === 0 || v > best) { best = v; bu = u; } } }
+    const X = u => 50 + u / 3 * (W - 70), lo = -3, hi = 10, Y = v => 190 - (v - lo) / (hi - lo) * 170;
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), gold = SG.css("--gold");
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(50, 15); c.lineTo(50, 190); c.lineTo(W - 20, 190); c.stroke();
+    c.setLineDash([3, 4]); c.beginPath(); c.moveTo(50, Y(0)); c.lineTo(W - 20, Y(0)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("control intensity u →", W - 140, 210);
+    const curve = (f, col) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); for (let u = 0; u <= 3; u += 0.02) { const y = Y(Math.max(lo, Math.min(hi, f(u)))); u ? c.lineTo(X(u), y) : c.moveTo(X(u), y); } c.stroke(); };
+    curve(u => R * P(u), tea); curve(E, acc);
+    c.fillStyle = tea; c.fillText("expected outcome R·P(u)", 56, 24); c.fillStyle = acc; c.fillText("EVC = R·P(u) − u²", 56, 40);
+    c.fillStyle = gold; c.beginPath(); c.arc(X(bu), Y(best), 6, 0, 2 * Math.PI); c.fill();
+    eOut.textContent = `best control u* = ${bu.toFixed(2)} · predicted success ${(P(bu) * 100).toFixed(0)}% · EVC = ${best.toFixed(2)}`;
+  }
+  [eR, eD].forEach(e => e.addEventListener("input", drawEvc));
+
+  [drawGa, drawEvc].forEach(f => { document.addEventListener("themechange", f); window.addEventListener("resize", f); f(); });
+});
+</script>
+</body>
+</html>

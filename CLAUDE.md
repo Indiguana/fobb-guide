@@ -32,9 +32,24 @@ that is what the exam is written against. Actual mapping:
 | 11 | NeuroAI (guest: Dr. Maggie Henderson) | `neuroai.html` |
 | 12 | Hearing & sound | `hearing-sound.html` |
 
-Speech, music and language are after the midterm and are covered only lightly.
-`85-170_ Study Guide Midterm.pdf` is a per-lecture question bank — treat its
-questions as the specification for any chapter covering that lecture.
+For the final, `85-170_ Study Guide Finals.pdf` is the specification (cumulative,
+Lectures 1–23). Its numbering runs one behind the slide file names from touch on:
+
+| Final SG lecture | Slide file | Chapter |
+| :-- | :-- | :-- |
+| 13 Touch & proprioception | `L14_TouchProp` | `touch-proprioception.html` |
+| 14–15 Action | `L14_Action_Part1`, `L16_Action_PartII` | `action.html`, `motor-system.html` |
+| 16 & 22 Neuroplasticity | `L17_Neuroplasticity` | `neuroplasticity.html` |
+| 17 Panel (not on exam) | `L18_Development_Talk` | — |
+| 18 Attention | `L18_AttentionAwareness` | `attention.html` |
+| 19 Cognitive control | `L19_CognitiveControl` | `cognitive-control.html` |
+| 20 Consciousness | `L20_Consciousness` | `consciousness.html` |
+| 21 Cravings | `L21_Cravings` | `cravings.html` |
+| 23 Learning | none downloaded — built from SG questions, flagged | `learning.html` |
+
+Older chapters carry an "Added for the final" section for SG questions the
+midterm version missed. Mark anything not in the posted slides with
+`<span class="pill">beyond posted slides</span>`.
 
 Before finishing, run the skill's validator over this directory:
 

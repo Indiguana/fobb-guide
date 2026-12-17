@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="attention">
+<main>
+
+  <div class="eyebrow">Part VIII · Attention, control &amp; consciousness</div>
+  <h1>Attention</h1>
+  <p class="subtitle">Experienced pilots landed straight through a plane parked on the runway. Attention is the reason you see
+  anything clearly — and the reason you miss what you weren't looking for. Goal, four dimensions, two networks, and what
+  happens when the right one breaks.</p>
+
+  <div data-toc></div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>Attention</strong> — selectively focusing on specific information while ignoring other stimuli.
+        <strong>Computational goal:</strong> direct focus to what matters (road signs while driving, planning 1–5 steps ahead,
+        mentalising) and <strong>filter out irrelevant details</strong>.</li>
+      <li><strong>Filtering is hard:</strong> <strong>Stroop</strong> (word meaning interferes with naming ink colour),
+        <strong>Flanker</strong> (surrounding distractors slow the response to a central target), <strong>Simon</strong> (slower when
+        stimulus location and response location don't match).</li>
+      <li><strong>Selectivity</strong> and <strong>capacity limits</strong> go hand in hand &rarr; <strong>change blindness</strong>
+        (missing big changes across a brief disruption) and the <strong>attentional blink</strong> (missing a second target shortly
+        after a first).</li>
+      <li><strong>Four dimensions:</strong> selective vs divided; feature vs spatial; covert (no eye movement) vs overt (eye movement);
+        automatic/exogenous (reflexive, pop-out) vs voluntary/endogenous (deliberate, conjunction search).</li>
+      <li><strong>Neural effects:</strong> <em>before</em> the stimulus, the hemisphere primed to receive it shows higher BOLD in V1; <em>when</em>
+        it appears, attention increases the strength of the signal.</li>
+      <li><strong>Dorsal attention network</strong> (voluntary): IPS, SPL, FEF. <strong>Ventral attention network</strong> (automatic,
+        stimulus-driven): TPJ, VFC.</li>
+      <li><strong>Hemispatial neglect</strong> (usually right-hemisphere, e.g. right MCA stroke &rarr; ignores left space) and
+        <strong>extinction</strong> (detects a left stimulus alone, misses it when a right one competes). Not a sensory problem — information
+        gets in (the burning-house study).</li>
+      <li><strong>Split-brain patients</strong> show no bimanual interference: the corpus callosum is where the two hands' plans collide.</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <span class="label">Numbering</span>
+    <p style="margin-bottom:0">The final study guide's <strong>Lecture 18: Attention</strong> is the deck <em>L18_AttentionAwareness</em>.
+    The first half of that deck finishes neuroplasticity (<a href="neuroplasticity.html">Ch. 19</a>); the attention review at the start of
+    <em>L20_Consciousness</em> (neural effects, networks, neglect) is folded in here.</p>
+  </div>
+
+  <h2 id="goal">1. The computational goal</h2>
+  <p>In a classic flight-simulator study, commercial pilots with over 1000 hours of experience landed using a head-up display — and
+  several flew straight through a plane sitting on the runway. They weren't blind; they were attending to the instruments. Attention
+  directs focus to crucial elements (road signs and traffic when driving, the runway when landing), and the cost of directing it
+  somewhere is not seeing elsewhere.</p>
+  <p>The lecture lists what attention is <em>for</em>:</p>
+  <ul>
+    <li><strong>Directing focus to crucial elements</strong> — road signs and traffic; the runway.</li>
+    <li><strong>Looking ahead</strong> — when walking over rough ground we look and plan about 1–5 steps ahead.</li>
+    <li><strong>Understanding others</strong> — <strong>mentalising</strong>, the ability to understand and attribute mental states (beliefs,
+      intentions, emotions) to others, depends on attending to faces, eyes and gestures.</li>
+    <li><strong>Filtering out irrelevant details</strong> — which turns out to be hard, as three classic effects show.</li>
+  </ul>
+
+  <h3 id="conflict">Stroop, Flanker, Simon — try them</h3>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Effect</th><th>Task</th><th>The irrelevant thing that leaks in</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Stroop</strong></td><td>Name the <em>ink colour</em> of a colour word</td><td>The word's meaning — reading is automatic, so
+        RED in blue ink pulls you toward "red"</td></tr>
+      <tr><td><strong>Flanker</strong></td><td>Respond to the <em>central</em> arrow</td><td>The surrounding arrows (flankers) — slower and less
+        accurate when they point the other way</td></tr>
+      <tr><td><strong>Simon</strong></td><td>Respond to a stimulus's <em>colour</em> with a left or right key</td><td>Its <em>location</em> —
+        slower when a stimulus on the right needs a left-hand response</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · Measure your own interference</div>
+    <div class="controls">
+      <label>Task
+        <select id="cfTask"><option value="stroop">Stroop</option><option value="flanker">Flanker</option><option value="simon">Simon</option></select></label>
+      <button class="btn primary" id="cfStart">Start 24 trials</button>
+    </div>
+    <div id="cfInstr" class="tiny muted" style="margin:.4rem 0"></div>
+    <div id="cfStage" style="height:150px;display:flex;align-items:center;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);font-size:42px;font-weight:800;user-select:none"></div>
+    <div class="controls">
+      <button class="btn" id="cfLeft">◀ F key</button>
+      <button class="btn" id="cfRight">J key ▶</button>
+    </div>
+    <div class="out" id="cfOut">Press Start. Respond as fast and accurately as you can with F / J (or the buttons).</div>
+    <div class="caption">Half the trials are congruent (the irrelevant feature agrees with the correct answer) and half incongruent, in random
+    order. The readout is computed from your own responses: mean reaction time on correct trials and error count, per condition. What to
+    notice: the incongruent mean is almost always slower — typically by tens of milliseconds — even though you know the irrelevant feature
+    doesn't matter. Knowing isn't filtering.</div>
+  </div>
+
+  <h2 id="limits">2. Selectivity and capacity limits</h2>
+  <div class="grid2">
+    <div class="box defn"><span class="label">Selectivity</span><p style="margin-bottom:0">We focus on a subset of available information for
+      detailed analysis.</p></div>
+    <div class="box defn"><span class="label">Capacity limits</span><p style="margin-bottom:0">Our cognitive system cannot process all
+      information simultaneously with efficiency.</p></div>
+  </div>
+  <p>They go hand in hand: we need to select <em>because</em> capacity is limited, and selecting means what isn't selected gets little
+  processing. Two phenomena show the cost:</p>
+  <div class="grid2">
+    <div class="box example"><span class="label">Change blindness</span><p style="margin-bottom:0">Failing to notice significant changes in a
+      visual scene when they occur during a brief visual disruption (a blink, a cut, a flicker). The lecture's video changes "a lot" and
+      most viewers notice little. Without attention, the details of a scene aren't stored well enough to compare. (First met in
+      <a href="why-brain.html">Ch. 1</a> as evidence the brain constructs experience.)</p></div>
+    <div class="box example"><span class="label">Attentional blink</span><p style="margin-bottom:0">In a rapid stream of letters, identify two
+      targets. If the second appears close in time after the first (roughly 200–500 ms later), it often can't be detected or identified. Very
+      short or longer delays are fine. Attention is still busy with target 1.</p></div>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · The attentional blink (schematic)</div>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Accuracy for the second target dips at intermediate delays">
+      <line x1="60" y1="190" x2="610" y2="190" stroke="var(--ink-mute)"/>
+      <line x1="60" y1="20" x2="60" y2="190" stroke="var(--ink-mute)"/>
+      <text x="335" y="220" text-anchor="middle" font-size="12" fill="var(--ink-soft)">delay between target 1 and target 2 (ms)</text>
+      <text x="20" y="105" font-size="12" fill="var(--ink-soft)" transform="rotate(-90 20 105)" text-anchor="middle">T2 accuracy</text>
+      <g font-size="11" fill="var(--ink-mute)" text-anchor="middle">
+        <text x="100" y="205">100</text><text x="200" y="205">200</text><text x="300" y="205">300</text><text x="400" y="205">400</text><text x="500" y="205">500</text><text x="590" y="205">700</text>
+      </g>
+      <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="100,50 200,130 300,145 400,110 500,70 590,52"/>
+      <g fill="var(--accent)"><circle cx="100" cy="50" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="300" cy="145" r="4"/><circle cx="400" cy="110" r="4"/><circle cx="500" cy="70" r="4"/><circle cx="590" cy="52" r="4"/></g>
+      <text x="300" y="165" text-anchor="middle" font-size="11.5" fill="var(--rose)">the "blink"</text>
+    </svg>
+    <div class="caption">Schematic of the typical shape, not data from the lecture. What to notice: accuracy for the second target is high
+    immediately after the first (it often gets processed along with it), dips for a few hundred milliseconds, then recovers. The dip is the
+    capacity limit made visible in time — the same limit that, spread over space, produces change blindness.</div>
+  </div>
+
+  <h2 id="dimensions">3. Four dimensions of attention</h2>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Dimension</th><th>One side</th><th>Other side</th><th>Example from lecture</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Selective</strong> — focus on one task or stimulus, ignore distractions</td><td><strong>Divided</strong> — process
+        multiple sources at once</td><td>Multiple-object tracking; draw a circle with one hand and a square with the other (bimanual)</td></tr>
+      <tr><td>2</td><td><strong>Feature-based</strong> — focus on a feature of objects</td><td><strong>Spatial</strong> — focus on a location</td>
+        <td>"Find the purple spatula" vs "what tool is in the top-right corner?"</td></tr>
+      <tr><td>3</td><td><strong>Covert</strong> — shift focus <em>without</em> moving your eyes</td><td><strong>Overt</strong> — shift focus by moving
+        your eyes</td><td>Watching someone out of the corner of your eye vs looking at them</td></tr>
+      <tr><td>4</td><td><strong>Automatic (exogenous)</strong> — involuntary, rapid, reflexive, driven by external stimuli</td><td><strong>Voluntary
+        (endogenous)</strong> — intentional directing of focus</td><td>A red circle among blue ones pops out; a red circle among red squares and blue
+        circles must be searched for; Where's Waldo</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 3 · Pop-out vs search</div>
+    <svg id="vsSvg" viewBox="0 0 640 300" role="img" aria-label="Visual search display with one pink circle target"></svg>
+    <div class="controls">
+      <label>Search type
+        <select id="vsType"><option value="feature">feature — pink circle among teal circles</option><option value="conj">conjunction — pink circle among pink squares &amp; teal circles</option></select></label>
+      <label>Items
+        <input type="range" id="vsN" min="4" max="60" step="4" value="32" data-out="vsNv" data-fmt="int">
+        <span class="val" id="vsNv"></span></label>
+      <button class="btn primary" id="vsNew">New display</button>
+    </div>
+    <div class="out" id="vsOut">Find the pink circle and click it.</div>
+    <div class="caption">The target is always one pink circle. The readout is the time from the display appearing to your click, measured on
+    this page. What to notice: in feature search the target finds you, and adding items barely changes your time (automatic, exogenous
+    attention); in conjunction search you have to check items, and your time grows with the number of items (voluntary, endogenous
+    attention). Try 8 then 60 items in each mode.</div>
+  </div>
+
+  <h3 id="cueing">Attention enhances processing at the attended location</h3>
+  <p>The lecture's class demo is the <strong>Posner cueing task</strong>: fixate a central point; a cue indicates one side; a target then
+  appears either where the cue pointed (<em>valid</em>) or on the other side (<em>invalid</em>). People respond faster to valid targets and
+  slower to invalid ones — even with eyes held still. That is <em>covert</em> spatial attention speeding processing where it is aimed. The
+  archer-fish study makes the point that this is not a human luxury: archer fish, which spit water to knock insects off leaves, show cueing
+  effects too.</p>
+
+  <h2 id="neural">4. What attention does in the brain</h2>
+  <p>fMRI shows two consequences, one before and one during the stimulus:</p>
+  <ol>
+    <li><strong>Preparation.</strong> Before the stimulus appears, the hemisphere primed to receive it — the one opposite the attended side —
+      shows <strong>greater BOLD activity in V1</strong>. The brain turns up the gain in advance, with nothing yet on the screen.</li>
+    <li><strong>Response.</strong> When the stimulus appears, attention <strong>increases the strength of the signal</strong> it evokes.</li>
+  </ol>
+
+  <div class="viz">
+    <div class="viz-title">Figure 4 · BOLD in V1, attended vs unattended (schematic)</div>
+    <canvas id="boldCanvas" style="width:100%;display:block" aria-label="Two BOLD time courses; the attended one is higher before and after stimulus onset"></canvas>
+    <div class="controls">
+      <label>Attention strength
+        <input type="range" id="boldA" min="0" max="1" step="0.05" value="0.6" data-out="boldAv" data-dp="2">
+        <span class="val" id="boldAv"></span></label>
+    </div>
+    <div class="caption">Schematic model (a baseline shift plus a multiplicative gain, smoothed by a slow haemodynamic response). Teal is the
+    unattended hemisphere; orange the attended. What to notice: with attention set above zero the orange curve rises <em>before</em> the
+    stimulus line (the preparation effect) and peaks higher after it (the response effect). Set attention to zero and the curves merge.</div>
+  </div>
+
+  <h3 id="networks">Two networks</h3>
+  <div class="viz">
+    <div class="viz-title">Figure 5 · Dorsal and ventral attention networks (right hemisphere, schematic)</div>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Lateral brain outline with dorsal network regions FEF, IPS, SPL and ventral network regions TPJ, VFC">
+      <path d="M120 170 C110 90 200 40 320 40 C440 40 540 80 560 150 C575 200 540 245 470 250 C430 280 360 270 330 250 C280 262 200 255 160 225 C130 210 122 190 120 170 Z" fill="var(--bg-soft)" stroke="var(--ink-mute)" stroke-width="1.6"/>
+      <text x="140" y="150" font-size="11" fill="var(--ink-mute)">front</text><text x="520" y="150" font-size="11" fill="var(--ink-mute)">back</text>
+      <g font-size="12" font-weight="700">
+        <circle cx="250" cy="80" r="16" fill="var(--accent-2)" opacity=".85"/><text x="250" y="60" text-anchor="middle" fill="var(--accent-2)">FEF</text>
+        <circle cx="410" cy="75" r="16" fill="var(--accent-2)" opacity=".85"/><text x="410" y="55" text-anchor="middle" fill="var(--accent-2)">SPL</text>
+        <circle cx="440" cy="115" r="14" fill="var(--accent-2)" opacity=".85"/><text x="478" y="112" fill="var(--accent-2)">IPS</text>
+        <circle cx="430" cy="180" r="16" fill="var(--accent)" opacity=".85"/><text x="455" y="205" fill="var(--accent)">TPJ</text>
+        <circle cx="210" cy="175" r="16" fill="var(--accent)" opacity=".85"/><text x="210" y="207" text-anchor="middle" fill="var(--accent)">VFC</text>
+      </g>
+      <g font-size="12"><rect x="20" y="268" width="14" height="14" fill="var(--accent-2)"/><text x="40" y="280" fill="var(--ink)">dorsal — voluntary (endogenous)</text>
+      <rect x="320" y="268" width="14" height="14" fill="var(--accent)"/><text x="340" y="280" fill="var(--ink)">ventral — automatic (stimulus-driven)</text></g>
+    </svg>
+    <div class="caption">Schematic positions, not an anatomical tracing. Teal: the dorsal network — <strong>FEF</strong> (frontal eye field),
+    <strong>IPS</strong> (intraparietal sulcus; the slides spell it "interparietal"), <strong>SPL</strong> (superior parietal lobe) — directs
+    voluntary attention. Orange: the ventral network — <strong>TPJ</strong> (temporoparietal junction), <strong>VFC</strong> (ventral frontal
+    cortex) — captures attention automatically when something salient happens. What to notice: dorsal sits high, ventral low; the ventral
+    network is strongly right-lateralised, which matters for neglect.</div>
+  </div>
+
+  <h2 id="neglect">5. Hemispatial neglect and extinction</h2>
+  <div class="box defn"><span class="label">Hemispatial neglect</span><p style="margin-bottom:0">A failure to attend to stimuli on one side of
+    space, typically the side opposite the lesion. Most common after <strong>right-hemisphere</strong> damage — e.g. a stroke in the right middle
+    cerebral artery territory (the slides write "medial"; it is the middle cerebral artery) affecting the temporoparietal region or frontal eye
+    field — so the patient neglects the <strong>left</strong>. They eat from the right half of the plate, shave half the face, draw half a clock.</p></div>
+  <div class="box defn"><span class="label">Extinction</span><p style="margin-bottom:0">The patient can detect a stimulus on the affected side
+    (e.g. left) when it is shown alone, but fails to notice it when a competing stimulus is presented at the same time on the unaffected side
+    (right). The left stimulus loses a competition for attention it can win only when unopposed.</p></div>
+
+  <h3 id="frames">Neglect depends on the frame of reference</h3>
+  <div class="viz">
+    <div class="viz-title">Figure 6 · Copy the scene</div>
+    <svg id="ngSvg" viewBox="0 0 640 220" role="img" aria-label="A scene with three objects, copied normally, with global neglect, or with local neglect"></svg>
+    <div class="controls">
+      <label><input type="radio" name="ng" value="actual" checked> Original</label>
+      <label><input type="radio" name="ng" value="global"> Global (scene-based) neglect</label>
+      <label><input type="radio" name="ng" value="local"> Local (object-based) neglect</label>
+    </div>
+    <div class="caption">Reconstruction of the lecture's slide. In <strong>global</strong> neglect the left side of the whole scene is dropped —
+    the leftmost object is missing. In <strong>local</strong> neglect every object is drawn, but each loses its own left half. What to notice:
+    "left" is not one place on the retina — it is defined relative to whatever frame attention is using, the scene or each object.</div>
+  </div>
+
+  <h3 id="representation">Not a sensory problem</h3>
+  <ul>
+    <li><strong>Imagined scenes:</strong> asked to imagine standing in a familiar square and describe it, patients list only the buildings on the
+      right. Asked to imagine standing on the opposite side, they now list the other half — so the memory is intact, but the left of the
+      <em>imagined</em> view is neglected.</li>
+    <li><strong>Mental number line:</strong> asked for the midpoint between two numbers, patients overshoot to the right (larger numbers), as if
+      the left (small) end of an internal line were missing.</li>
+    <li><strong>The burning house:</strong> shown two drawings of a house, identical except that flames come out of the left side of one, a patient
+      says they're the same. But asked which they would rather live in, they reliably pick the one <em>without</em> flames — and can't say why.
+      Visual information enters the system and is processed; it doesn't reach awareness (more in <a href="consciousness.html#without">Ch. 22</a>).</li>
+  </ul>
+
+  <h3 id="two-explanations">Two explanations — and why the right hemisphere?</h3>
+  <div class="grid2">
+    <div class="box intuition"><span class="label">What is neglect? Two accounts</span>
+      <p><strong>Attentional account:</strong> the representation of left space is intact, but attention can't be directed (or is pulled away
+      from) the left — hence extinction, where a right stimulus wins the competition.</p>
+      <p style="margin-bottom:0"><strong>Representational account:</strong> the brain's internal map of the left side is itself damaged — hence
+      neglect of imagined scenes and the mental number line, where there is nothing external to attend to. Both have evidence; the imagery
+      results are the strongest for the representational view, extinction for the attentional one.</p></div>
+    <div class="box intuition"><span class="label">Why mostly right-hemisphere damage?</span>
+      <p><strong>Specialisation account:</strong> the right hemisphere attends to <em>both</em> sides of space; the left attends only to the
+      right. Lose the left hemisphere and the right still covers everything; lose the right and nobody covers the left.</p>
+      <p style="margin-bottom:0"><strong>Competition account:</strong> each hemisphere pushes attention toward the opposite side and they hold each
+      other in check across the corpus callosum. Damage the right and the left hemisphere's rightward push is unopposed. Either way the
+      ventral attention network is right-dominant, so right damage hurts more and lasts longer.</p></div>
+  </div>
+  <p class="tiny muted">The study guide asks for "the two competing explanations" without the slides naming them. Both pairs above are the
+  standard ones; give whichever your lecture notes emphasise, and know both.</p>
+
+  <h3 id="split-brain">An attentional advantage in split-brain patients</h3>
+  <p>Draw a circle with one hand and a straight line with the other at the same time. It's hard — the hands drift toward each other's
+  shapes. Attentional capacity is limited during bimanual coordination, because the plans from the two hemispheres interfere through the
+  <strong>corpus callosum</strong>, the white matter connecting the two halves. <strong>Split-brain patients</strong>, whose callosum has been
+  severed, don't show this interference: each hemisphere runs its own hand undisturbed. A surgery that removes a connection improves
+  performance — strong evidence that the interference is crosstalk between the hemispheres.</p>
+
+  <h2 id="problems">6. Problems</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Classify each example on all four dimensions</div>
+    <div class="g-body"><p>(a) A sudden loud bang makes you turn your head. (b) At a party you keep your eyes on your friend while listening
+    to the conversation behind you. (c) You scan a crowd for someone wearing a yellow hat.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) Automatic/exogenous, spatial, overt (head and eyes move), selective. (b) Covert
+    (eyes stay put), spatial (attention to a location behind you), voluntary, and arguably divided (friend and conversation). (c)
+    Feature-based (yellow), voluntary/endogenous, overt (eye movements over the crowd), selective — and if the hat is the only yellow thing,
+    it may pop out automatically.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Neglect or hemianopia?</div>
+    <div class="g-body"><p>Two patients don't respond to things on their left. One had a stroke in right V1; the other in the right temporoparietal
+    junction. Design a quick bedside test that tells them apart, and predict each result.</p></div>
+    <details class="step"><summary>Step 1 — What differs in principle?</summary><div><p>V1 damage is a sensory loss: information from the left
+    field never arrives. Neglect is an attentional loss: it arrives but isn't attended.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>(1) <strong>Cue them:</strong> "look to the left." The hemianopic patient turns their eyes
+    and then sees it (bringing it into the intact field); the neglect patient may still fail. (2) <strong>Extinction test:</strong> touch or flash
+    the left alone, then both sides together. Neglect/extinction patients detect left alone but miss it with a right competitor; the hemianopic
+    patient misses the left field either way. (3) <strong>Imagery:</strong> neglect patients omit the left of imagined scenes; hemianopic patients
+    don't. (4) The burning-house preference shows processing without awareness in neglect.</p></div></details>
+  </div>
+
+  <h2 id="check">7. Check yourself</h2>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">Responding more slowly to a central "&gt;" when it is flanked by "&lt;" arrows is the…</div>
+    <button class="opt">Stroop effect</button>
+    <button class="opt">Simon effect</button>
+    <button class="opt">Flanker effect</button>
+    <button class="opt">attentional blink</button>
+    <div class="why"><strong>Why:</strong> flanking distractors slowing a central target is the Flanker effect. Simon is about the match between
+    stimulus <em>location</em> and response location; Stroop is word meaning vs ink colour.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">Which pairing is correct?</div>
+    <button class="opt">Dorsal network: voluntary attention — FEF, IPS, SPL</button>
+    <button class="opt">Dorsal network: automatic attention — TPJ, VFC</button>
+    <button class="opt">Ventral network: voluntary attention — FEF, SPL</button>
+    <button class="opt">Ventral network: eye movements only — V1, MT</button>
+    <div class="why"><strong>Why:</strong> dorsal = voluntary/goal-directed (FEF, IPS, SPL); ventral = automatic/stimulus-driven (TPJ, VFC).</div>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="q">A patient notices a touch on the left hand alone, but misses it when both hands are touched at once. This is…</div>
+    <button class="opt">hemianopia</button>
+    <button class="opt">sensory ataxia</button>
+    <button class="opt">change blindness</button>
+    <button class="opt">extinction</button>
+    <div class="why"><strong>Why:</strong> detection alone shows the sensory route works; failure only under competition defines extinction.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">Before any stimulus appears, attending to the left side of the screen should increase BOLD in…</div>
+    <button class="opt">left V1</button>
+    <button class="opt">right V1</button>
+    <button class="opt">both V1s equally</button>
+    <button class="opt">neither — BOLD only changes after a stimulus</button>
+    <div class="why"><strong>Why:</strong> the left visual field projects to the right hemisphere, and the preparation effect raises activity in
+    the hemisphere primed to receive the stimulus. Option 4 is exactly what the preparation finding refutes.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  // ---------- Figure 1: conflict tasks ----------
+  const stage = document.getElementById("cfStage"), out = document.getElementById("cfOut"), instr = document.getElementById("cfInstr"), task = document.getElementById("cfTask");
+  const INSTR = {
+    stroop: "Respond to the INK colour: F = pink ink, J = teal ink. Ignore what the word says.",
+    flanker: "Respond to the CENTRE arrow: F = points left, J = points right. Ignore the others.",
+    simon: "Respond to the COLOUR of the square: F = pink, J = teal. Ignore where it appears.",
+  };
+  let trials = [], idx = -1, t0 = 0, results = [], waiting = false, timer = 0;
+  function showInstr() { instr.textContent = INSTR[task.value]; }
+  task.addEventListener("change", showInstr); showInstr();
+  function makeTrials() {
+    const list = [];
+    for (let i = 0; i < 24; i++) list.push({ cong: i % 2 === 0, ans: (i >> 1) % 2 === 0 ? "L" : "R" });
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    return list;
+  }
+  function render(tr) {
+    const red = "var(--rose)", blue = "var(--accent-2)";
+    stage.innerHTML = ""; stage.style.justifyContent = "center";
+    const el = document.createElement("div");
+    if (task.value === "stroop") {
+      const ink = tr.ans === "L" ? red : blue; const word = tr.cong ? (tr.ans === "L" ? "PINK" : "TEAL") : (tr.ans === "L" ? "TEAL" : "PINK");
+      el.textContent = word; el.style.color = ink;
+    } else if (task.value === "flanker") {
+      const c = tr.ans === "L" ? "<" : ">", f = tr.cong ? c : (c === "<" ? ">" : "<");
+      el.textContent = f + f + c + f + f; el.style.color = "var(--ink)"; el.style.letterSpacing = "8px";
+    } else {
+      const col = tr.ans === "L" ? red : blue; const pos = tr.cong ? tr.ans : (tr.ans === "L" ? "R" : "L");
+      el.style.width = "60px"; el.style.height = "60px"; el.style.borderRadius = "10px"; el.style.background = col;
+      stage.style.justifyContent = pos === "L" ? "flex-start" : "flex-end"; el.style.margin = "0 40px";
+    }
+    stage.appendChild(el);
+  }
+  function next() {
+    idx++;
+    if (idx >= trials.length) return finish();
+    stage.innerHTML = '<div style="color:var(--ink-mute)">+</div>'; stage.style.justifyContent = "center"; waiting = false;
+    timer = setTimeout(() => { render(trials[idx]); t0 = performance.now(); waiting = true; }, 500 + Math.random() * 400);
+  }
+  function respond(k) {
+    if (!waiting) return; waiting = false;
+    const tr = trials[idx]; results.push({ cong: tr.cong, ok: k === tr.ans, rt: performance.now() - t0 });
+    out.textContent = `Trial ${idx + 1} / 24 ${k === tr.ans ? "✓" : "✗"}`; next();
+  }
+  function finish() {
+    stage.innerHTML = '<div style="font-size:18px;color:var(--ink-mute)">done</div>'; stage.style.justifyContent = "center";
+    const stat = c => { const r = results.filter(x => x.cong === c), ok = r.filter(x => x.ok); return { rt: ok.length ? ok.reduce((a, x) => a + x.rt, 0) / ok.length : NaN, err: r.length - ok.length }; };
+    const C = stat(true), I = stat(false);
+    out.textContent = `Congruent: ${C.rt.toFixed(0)} ms (${C.err} errors) · Incongruent: ${I.rt.toFixed(0)} ms (${I.err} errors) · Interference = ${(I.rt - C.rt).toFixed(0)} ms`;
+  }
+  document.getElementById("cfStart").onclick = () => { clearTimeout(timer); trials = makeTrials(); idx = -1; results = []; out.textContent = "Get ready…"; next(); };
+  document.getElementById("cfLeft").onclick = () => respond("L");
+  document.getElementById("cfRight").onclick = () => respond("R");
+  document.addEventListener("keydown", e => { if (e.key === "f" || e.key === "F") respond("L"); if (e.key === "j" || e.key === "J") respond("R"); });
+
+  // ---------- Figure 3: visual search ----------
+  const vs = document.getElementById("vsSvg"), vType = document.getElementById("vsType"), vN = document.getElementById("vsN"), vOut = document.getElementById("vsOut");
+  let vt0 = 0;
+  function newDisplay() {
+    while (vs.firstChild) vs.removeChild(vs.firstChild);
+    const n = +vN.value, conj = vType.value === "conj", cells = [];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 12; c++) cells.push([c, r]);
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    cells.slice(0, n).forEach(([c, r], i) => {
+      const x = 30 + c * 50 + (Math.random() - 0.5) * 16, y = 30 + r * 46 + (Math.random() - 0.5) * 14, target = i === 0;
+      let shape = "circle", col = "var(--accent-2)";
+      if (target) col = "var(--rose)";
+      else if (conj && i % 2 === 0) { shape = "rect"; col = "var(--rose)"; }
+      const e = shape === "circle" ? SG.el("circle", { cx: x, cy: y, r: 12, fill: col }) : SG.el("rect", { x: x - 11, y: y - 11, width: 22, height: 22, fill: col });
+      e.style.cursor = "pointer";
+      e.addEventListener("click", () => { vOut.textContent = target ? `Found it in ${((performance.now() - vt0) / 1000).toFixed(2)} s with ${n} items (${conj ? "conjunction" : "feature"} search).` : "Not that one — keep looking."; });
+      vs.appendChild(e);
+    });
+    vOut.textContent = "Find the pink circle and click it."; vt0 = performance.now();
+  }
+  document.getElementById("vsNew").onclick = newDisplay; vType.addEventListener("change", newDisplay); vN.addEventListener("change", newDisplay); newDisplay();
+
+  // ---------- Figure 4: BOLD ----------
+  const bc = document.getElementById("boldCanvas"), bA = document.getElementById("boldA");
+  function hrf(t) { return t <= 0 ? 0 : (t ** 5) * Math.exp(-t) / 120; } // gamma-like, peaks ~5 s
+  function drawBold() {
+    const W = bc.clientWidth || 600, H = 230; bc.width = W * devicePixelRatio; bc.height = H * devicePixelRatio; bc.style.height = H + "px";
+    const c = bc.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    const a = +bA.value, ink = SG.css("--ink-mute"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), gold = SG.css("--gold");
+    const T0 = -6, T1 = 16, X = t => 50 + (t - T0) / (T1 - T0) * (W - 70), Y = v => 190 - v * 120;
+    // neural drive: cue at -5 s (baseline shift for attended), stimulus at 0 s with gain
+    const drive = (t, att) => (att && t > -5 ? 0.25 * a : 0) + (t >= 0 && t < 2 ? (1 + 0.6 * a * (att ? 1 : 0)) : 0);
+    const bold = (t, att) => { let s = 0; for (let u = T0 - 10; u < t; u += 0.1) s += drive(u, att) * hrf(t - u) * 0.1; return s; };
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(50, 15); c.lineTo(50, 190); c.lineTo(W - 20, 190); c.stroke();
+    c.strokeStyle = gold; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(0), 15); c.lineTo(X(0), 190); c.stroke(); c.setLineDash([]);
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("stimulus", X(0) + 4, 26); c.fillText("cue", X(-5) - 8, 26); c.fillText("time (s) →", W - 80, 210);
+    [[false, tea], [true, acc]].forEach(([att, col]) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); for (let t = T0; t <= T1; t += 0.2) { const y = Y(bold(t, att)); t === T0 ? c.moveTo(X(t), y) : c.lineTo(X(t), y); } c.stroke(); });
+    c.fillStyle = acc; c.fillText("attended", W - 120, 40); c.fillStyle = tea; c.fillText("unattended", W - 120, 56);
+  }
+  bA.addEventListener("input", drawBold);
+
+  // ---------- Figure 6: neglect copying ----------
+  const ng = document.getElementById("ngSvg");
+  function obj(cx, kind, clipLeft) {
+    const grp = SG.el("g", {});
+    const parts = [];
+    if (kind === "house") { parts.push(SG.el("rect", { x: cx - 45, y: 100, width: 90, height: 70, fill: "none", stroke: "var(--accent)", "stroke-width": 3 })); parts.push(SG.el("path", { d: `M${cx - 55} 100 L${cx} 55 L${cx + 55} 100`, fill: "none", stroke: "var(--accent)", "stroke-width": 3 })); parts.push(SG.el("rect", { x: cx - 30, y: 120, width: 18, height: 18, fill: "none", stroke: "var(--accent)", "stroke-width": 2 })); parts.push(SG.el("rect", { x: cx + 12, y: 120, width: 18, height: 18, fill: "none", stroke: "var(--accent)", "stroke-width": 2 })); }
+    if (kind === "tree") { parts.push(SG.el("rect", { x: cx - 6, y: 130, width: 12, height: 40, fill: "var(--gold)" })); parts.push(SG.el("circle", { cx: cx - 18, cy: 110, r: 26, fill: "none", stroke: "var(--accent-2)", "stroke-width": 3 })); parts.push(SG.el("circle", { cx: cx + 18, cy: 110, r: 26, fill: "none", stroke: "var(--accent-2)", "stroke-width": 3 })); }
+    if (kind === "flower") { parts.push(SG.el("line", { x1: cx, y1: 120, x2: cx, y2: 170, stroke: "var(--accent-2)", "stroke-width": 3 })); [[-18, 0], [18, 0], [0, -18], [0, 18]].forEach(([dx, dy]) => parts.push(SG.el("circle", { cx: cx + dx, cy: 105 + dy, r: 11, fill: "none", stroke: "var(--rose)", "stroke-width": 3 }))); parts.push(SG.el("circle", { cx, cy: 105, r: 7, fill: "var(--gold)" })); }
+    parts.forEach(p => grp.appendChild(p));
+    if (clipLeft) { const id = "clip" + cx; const cp = SG.el("clipPath", { id }); cp.appendChild(SG.el("rect", { x: cx, y: 0, width: 200, height: 220 })); ng.appendChild(cp); grp.setAttribute("clip-path", `url(#${id})`); }
+    return grp;
+  }
+  function drawNg() {
+    while (ng.firstChild) ng.removeChild(ng.firstChild);
+    const mode = document.querySelector('input[name="ng"]:checked').value;
+    ng.appendChild(SG.el("line", { x1: 20, y1: 172, x2: 620, y2: 172, stroke: "var(--ink-mute)" }));
+    [[130, "flower"], [320, "house"], [510, "tree"]].forEach(([cx, k]) => {
+      if (mode === "global" && cx < 200) return;
+      ng.appendChild(obj(cx, k, mode === "local"));
+    });
+    ng.appendChild(SG.el("text", { x: 320, y: 205, "text-anchor": "middle", "font-size": 12, fill: "var(--ink-mute)" }, mode === "actual" ? "original scene" : mode === "global" ? "copy: left of the scene dropped" : "copy: left half of each object dropped"));
+  }
+  document.querySelectorAll('input[name="ng"]').forEach(r => r.addEventListener("change", drawNg)); drawNg();
+
+  [drawBold].forEach(f => { document.addEventListener("themechange", f); window.addEventListener("resize", f); f(); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final practice · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="final-practice">
+<main>
+
+  <div class="eyebrow">Reference</div>
+  <h1>Final exam practice</h1>
+  <p class="subtitle">Exam-shaped problems that cut across the whole course. The final study guide's questions are mostly
+  "explain", "predict", "compare" and "design an experiment" — so these are too. Commit to an answer on paper before
+  opening any step.</p>
+
+  <div data-toc></div>
+
+  <div class="box key"><span class="label">The patterns the final study guide keeps asking for</span>
+  <ul>
+    <li><strong>Correlation vs causation</strong> — fMRI/EEG/PET show activity; lesions and stimulation show necessity. (FFA, insula, PFC and
+      consciousness, taxi drivers.)</li>
+    <li><strong>Perception = input &times; prediction</strong> — hollow face, Yanny/Laurel, the dress, tickling, size–weight, the action loop,
+      constructed craving.</li>
+    <li><strong>Lesion &rarr; symptom</strong> along a pathway — vision, touch, motor, attention.</li>
+    <li><strong>Design an experiment</strong> with a control that removes one alternative explanation.</li>
+    <li><strong>Read a number two ways</strong> — Behrmann's 85 vs 95; POMP; ceiling and floor.</li>
+  </ul></div>
+
+  <h2 id="prediction">1. Prediction across the senses and action</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Short answer</span>One equation, four phenomena</div>
+    <div class="g-body"><p>Using "perception = sensory input &times; prediction", explain (a) the hollow-face illusion, (b) Yanny/Laurel, (c) why you can't
+    tickle yourself, (d) why a cerebellar patient overshoots. Then say what all four have in common.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) The prediction "faces are convex" outweighs the concave input. (b) The source is ambiguous;
+    the brain predicts an environment (low- or high-frequency) and discounts it, leaving "Yanny" or "Laurel". (c) A forward model predicts the touch from
+    your own motor command; the comparator cancels it, leaving no prediction error. (d) The cerebellum <em>is</em> the forward model; without it there is
+    no prediction, so movement relies on delayed feedback and corrections arrive late. Common thread: the brain never uses input alone — it combines input
+    with a learned prediction, and illusions (or deficits) appear when the prediction is wrong or missing.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Compare</span>Three ataxias</div>
+    <div class="g-body"><p>Three patients overshoot when reaching. A has Guillain–Barré, B a posterior parietal stroke, C cerebellar degeneration. For each, what
+    is lost, does closing the eyes make it worse, and why?</p></div>
+    <details class="step"><summary>Answer</summary><div><p>A — <strong>sensory ataxia</strong>: proprioceptive input lost (peripheral myelin); eyes closed is much
+    worse because vision was standing in for proprioception. B — <strong>optic ataxia</strong>: visual guidance of reaching (dorsal stream) lost; with eyes closed,
+    reaching to their own body is fine — vision is the broken link. C — <strong>cerebellar ataxia</strong>: sensory prediction lost; relies on delayed feedback with
+    or without vision, so overshoot and tremor persist either way. Same symptom, three different boxes of the action loop.</p></div></details>
+  </div>
+
+  <h2 id="causality">2. Measuring vs perturbing</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Design</span>Is PFC necessary for conscious perception?</div>
+    <div class="g-body"><p>Prefrontal neurons fire more when a threshold stimulus is consciously seen. A sceptic says PFC just reflects the report (button press).
+    Propose two experiments that would strengthen a causal claim and deal with the report confound.</p></div>
+    <details class="step"><summary>Answer</summary><div><ol>
+      <li><strong>Perturb:</strong> stimulate PFC neurons on random trials — if more threshold stimuli are seen, PFC contributes causally (the lecture's result). Add a
+        control site to show it isn't non-specific arousal.</li>
+      <li><strong>No-report paradigm:</strong> binocular rivalry with percept tracked by reflexive eye movements or frequency tagging, no button presses; check whether
+        PFC activity still follows the percept.</li>
+      <li>Optionally, lesion evidence (patients with PFC damage at threshold) — weaker, because lesions are large and recovery reorganises.</li></ol></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Compare</span>Same logic, five topics</div>
+    <div class="g-body"><p>For each pair, say which finding is correlational and which is causal: (a) FFA fMRI vs FFA stimulation; (b) insula cue reactivity vs insula
+    lesions; (c) taxi drivers' hippocampus vs juggling before/after; (d) N170 vs prosopagnosia; (e) PFC neurons tracking awareness vs PFC stimulation.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>Correlational first, causal (or stronger) second, in every pair. (c) is the subtle one: the juggling study
+    is a within-person before/after design with an assigned intervention, so the training plausibly caused the change; the taxi-driver comparison is cross-sectional.
+    (d): the N170 shows timing, prosopagnosia shows necessity (with the usual lesion caveats).</p></div></details>
+  </div>
+
+  <h2 id="lesions">3. Lesion localisation</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Predict</span>Six patients, one sentence each</div>
+    <div class="g-body"><p>Name the most likely lesion site: (1) Ignores food on the left of the plate; draws half a clock. (2) Can't move anything but the eyes;
+    answers by blinking. (3) Right-side weakness and fluent speech that makes no sense. (4) Sees a face in the left field but says "nothing"; left hand points to it.
+    (5) Loses touch in a band of skin down the back of one leg. (6) Lies awake, never speaks unprompted, answers when asked.</p></div>
+    <details class="step"><summary>Answer</summary><div><ol>
+      <li>Right temporoparietal / right MCA territory — hemispatial neglect.</li>
+      <li>Ventral pons — locked-in syndrome.</li>
+      <li>Left hemisphere: motor cortex (hemiparesis) plus Wernicke's area, posterior superior temporal — MCA territory.</li>
+      <li>Corpus callosum (split brain).</li>
+      <li>One spinal nerve root (e.g. herniated disc) — a dermatome.</li>
+      <li>Medial frontal / anterior cingulate — akinetic mutism.</li></ol></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Predict</span>Hemispherectomy vs callosotomy</div>
+    <div class="g-body"><p>Looking straight ahead, a word appears briefly in your <em>right</em> visual field. Which hemisphere receives it? Predict what happens after
+    (a) a childhood left hemispherectomy and (b) a corpus callosotomy.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>Right field &rarr; <strong>left</strong> hemisphere. (a) No left hemisphere, so the word isn't seen at
+    all unless the eyes move (hemianopia) — although in central vision the remaining right hemisphere, after childhood surgery, can read (Behrmann: about 85%).
+    (b) The left hemisphere receives it and can name it (language is usually left), so the person reads it aloud normally; only the right hemisphere is left
+    out. This is the mirror image of the left-field face question — know both.</p></div></details>
+  </div>
+
+  <h2 id="design">4. Design an experiment</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Design</span>Rhythm vs melody, revisited</div>
+    <div class="g-body"><p>Design a study with two patient groups and a control group to test whether rhythm and melody recognition dissociate. Describe the pattern
+    for a double dissociation. Then: both patient groups are poor at both tasks — what alternatives remain, and how would you modify the study?</p></div>
+    <details class="step"><summary>Answer</summary><div><p>Group A (lesion site 1), Group B (site 2), controls; matched rhythm and melody tasks of equal difficulty
+    (check controls score similarly and are off ceiling and floor). Double dissociation: A impaired on melody, normal on rhythm; B the reverse. If both groups fail
+    both: (1) the tasks share a component (e.g. auditory working memory or attention), (2) general effects of brain injury (fatigue, slowing), (3) tasks too hard
+    (floor), (4) lesions overlap. Fixes: add a non-musical control task using the shared component (e.g. remembering tone sequences), compare with patients with
+    lesions elsewhere, adjust difficulty, map lesions precisely. Full treatment in <a href="dissociations.html">Ch. 5</a>.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Design</span>A selective region, three times</div>
+    <div class="g-body"><p>Give the key contrast and the most important control for showing selectivity in (a) the FFA, (b) the music-selective region,
+    (c) disparity-sensitive cortex.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) Faces &gt; objects, plus hands (rules out "any body part") and a one-back task (attention), Mooney
+    faces upright vs inverted (rules out low-level features). (b) Music &gt; many other natural sounds including speech, matched for acoustic properties, across
+    genres and in non-musicians (rules out acoustics and expertise). (c) Random-dot stereograms with disparity &gt; identical dots with zero disparity (rules out
+    luminance, contrast and monocular shape).</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Design</span>Does expected access drive craving?</div>
+    <div class="g-body"><p>Design a lab study, with fMRI, testing whether expected access (not just deprivation) increases cue-induced craving in smokers. How will
+    you report the craving levels?</p></div>
+    <details class="step"><summary>Answer</summary><div><p>2 &times; 2 within-subject: deprivation (sated vs 12 h abstinent) &times; expectation (told they can smoke
+    right after the scan vs not for 4 hours). In each, cue reactivity (smoking cue minus neutral cue) in insula, striatum and PFC, plus self-reported craving on a
+    0–100 scale with fixed wording. Predict main effects of both and the strongest response when deprived <em>and</em> expecting to smoke. Report both
+    <strong>relative</strong> (effect sizes) and <strong>absolute</strong> craving (percent of the scale), since a reliable increase at 15% of the scale is a weak
+    state. Add a non-verbal measure (eye-tracking toward cigarettes) to reduce reliance on self-report.</p></div></details>
+  </div>
+
+  <h2 id="numbers">5. Reading numbers</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Interpret</span>Three numbers, two readings each</div>
+    <div class="g-body"><p>(a) Hemispherectomy patients score 85% on face and word matching; controls 95%. (b) Alcohol cues raise craving from 1.3 to 2.1 on a 1–10
+    scale, p &lt; .001. (c) Patients and controls both score 98% on TV jingles.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) Plasticity: either hemisphere supports both functions well above chance (50%). Limit: both below 95% —
+    cortical crowding. (b) Relative: a reliable increase. Absolute: (2.1 &minus; 1) &divide; 9 = 12% of the scale — weak craving. (c) Ceiling effect: equal scores don't
+    show preserved function; the task is too easy to detect a deficit.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Compute</span>A population vector and an EVC prediction</div>
+    <div class="g-body"><p>(a) Three M1 cells prefer 0&deg;, 120&deg; and 240&deg;; firing above baseline is 3, 3 and 0. Direction? (b) Under the expected value of
+    control, the reward for a task doubles and its difficulty doesn't change. Predict control and performance.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(a) x = 3cos0&deg; + 3cos120&deg; = 3 &minus; 1.5 = 1.5; y = 3sin0&deg; + 3sin120&deg; = 0 + 2.60 = 2.60;
+    direction = atan(2.60/1.5) = <strong>60&deg;</strong>, halfway between the two active cells' preferences, as symmetry says it should be. (b) Higher expected outcome
+    for the same cost &rarr; the optimal level of control rises &rarr; more effort, better performance (fewer errors, smaller switch costs), until the cost of control
+    outweighs the extra reward.</p></div></details>
+  </div>
+
+  <h2 id="quickfire">6. Quick-fire</h2>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">A cue reliably predicts juice. On a test trial the juice is withheld. Dopamine neurons…</div>
+    <button class="opt">burst at the juice time</button>
+    <button class="opt">burst at the cue and dip at the juice time</button>
+    <button class="opt">don't respond at all</button>
+    <button class="opt">burst at both</button>
+    <div class="why"><strong>Why:</strong> the cue is still unexpected (burst); the missing juice is worse than predicted (dip).</div>
+  </div>
+  <div class="quiz" data-answer="3">
+    <div class="q">Which belongs to the ventral attention network?</div>
+    <button class="opt">FEF</button><button class="opt">SPL</button><button class="opt">IPS</button><button class="opt">TPJ</button>
+    <div class="why"><strong>Why:</strong> ventral = TPJ + VFC (automatic). FEF, SPL, IPS are dorsal (voluntary).</div>
+  </div>
+  <div class="quiz" data-answer="0">
+    <div class="q">Signal-dependent noise explains why…</div>
+    <button class="opt">gentle, smooth movements are more accurate</button>
+    <button class="opt">people prefer 50 now over 100 later</button>
+    <button class="opt">short sticks are hard to balance</button>
+    <button class="opt">you can't tickle yourself</button>
+    <div class="why"><strong>Why:</strong> noise grows with force. The others are temporal discounting, delays, and the forward model.</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="q">The NMDA receptor opens when…</div>
+    <button class="opt">glutamate binds, regardless of voltage</button>
+    <button class="opt">the cell depolarises, regardless of glutamate</button>
+    <button class="opt">glutamate binds and the membrane is depolarised enough to expel Mg²⁺</button>
+    <button class="opt">dopamine binds</button>
+    <div class="why"><strong>Why:</strong> coincidence detection — the basis of LTP.</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="q">After adult finger amputation, touching a neighbouring finger activates the old territory. The most cautious interpretation is…</div>
+    <button class="opt">massive cortical reorganisation</button>
+    <button class="opt">unmasking of existing weaker inputs under a winner-take-all analysis</button>
+    <button class="opt">neurogenesis in adult S1</button>
+    <button class="opt">a measurement error</button>
+    <div class="why"><strong>Why:</strong> the neighbour's input was already there; removing the stronger one changes the label, not the wiring.</div>
+  </div>
+  <div class="quiz" data-answer="3">
+    <div class="q">A patient with PFC damage keeps sorting by colour after the rule changes, while saying it's wrong. The best term is…</div>
+    <button class="opt">extinction</button><button class="opt">akinetic mutism</button><button class="opt">utilisation behaviour</button><button class="opt">perseveration</button>
+    <div class="why"><strong>Why:</strong> perseveration on the WCST — knowledge–action dissociation.</div>
+  </div>
+  <div class="quiz" data-answer="0">
+    <div class="q">Which pairing of receptor and signal is right?</div>
+    <button class="opt">Muscle spindle — length; Golgi tendon organ — tension</button>
+    <button class="opt">Muscle spindle — tension; Golgi tendon organ — length</button>
+    <button class="opt">Both — skin vibration</button>
+    <button class="opt">Pacinian — muscle length</button>
+    <div class="why"><strong>Why:</strong> spindles in the muscle stretch with it; tendon organs in the tendon feel the pull.</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="q">Cold smokers predicting their craving for tomorrow tend to…</div>
+    <button class="opt">overestimate how strong it will be</button>
+    <button class="opt">predict accurately</button>
+    <button class="opt">underestimate how strong it will be</button>
+    <button class="opt">overestimate how long it will last</button>
+    <div class="why"><strong>Why:</strong> cold &rarr; underestimate strength; hot &rarr; overestimate duration.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

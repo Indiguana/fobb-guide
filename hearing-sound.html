@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearing &amp; sound · FoBB Field Guide</title>
+<title>Hearing, speech &amp; language · FoBB Field Guide</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -11,7 +11,7 @@
 <main>
 
   <div class="eyebrow">Part VI · Hearing</div>
-  <h1>Hearing &amp; sound</h1>
+  <h1>Hearing, speech &amp; language</h1>
   <p class="subtitle">The same inference problem as vision, in a different sense: the sound reaching
   your ear is the source multiplied by the room, and your brain has to undo the multiplication.</p>
 
@@ -56,9 +56,10 @@
     <p style="margin-bottom:0">The slide deck for this material is titled <em>Lecture 13 — Hearing,
     Speech, Music, Language</em>. The midterm study guide calls the same material <em>Lecture 12:
     Hearing and Sound</em>. They are the same lecture. This guide follows the study guide's numbering,
-    because that is the document the exam is written against. The study guide also marks the
-    speech-selective and music-selective regions as <em>"featured in a later lecture"</em> — so
-    §<a href="#beyond">6</a> covers them only lightly, and language is not on this midterm at all.</p>
+    because that is the document the exam is written against. For the <strong>final</strong>, the
+    speech-selective and music-selective regions are in scope (the study guide asks for the evidence), and
+    the language material that opened the touch lecture is covered too — both in
+    §<a href="#beyond">6</a>, rewritten for the final.</p>
   </div>
 
   <h2 id="marr">1. Hearing at Marr's three levels</h2>
@@ -356,19 +357,58 @@
     auditory cortex damage rarely causes deafness, that is the answer.</p>
   </div>
 
-  <h2 id="beyond">6. Speech, music and language <span class="pill">later lecture</span></h2>
+  <h2 id="beyond">6. Speech, music and language <span class="pill">final exam</span></h2>
 
-  <p>The deck continues past hearing, but the study guide marks the selective-regions question as
-  featured later, and language is not on this midterm. Enough to recognise:</p>
+  <p>The final study guide asks: <em>what evidence demonstrates speech-selective and music-selective regions
+  in auditory cortex?</em> The logic is the one you used for the <a href="methods-faces.html">FFA</a>: a
+  region is "selective" if it responds more to one category than to carefully matched others — and the
+  stronger the controls, the stronger the claim.</p>
+
+  <div class="scroll-x"><table>
+    <thead><tr><th>Region</th><th>Where</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Speech-selective</strong></td><td>Near A1, along the superior temporal gyrus/sulcus</td>
+        <td>fMRI: responds more to speech than to non-speech sounds, including sounds matched in acoustic
+        properties; it "cares about phonemes" — it responds to speech in languages the listener doesn't know,
+        so it is tracking speech sounds, not meaning. ECoG from these regions carries enough information to
+        <strong>reconstruct</strong> heard speech</td></tr>
+      <tr><td><strong>Music-selective</strong></td><td>Near A1, separate from the speech region</td>
+        <td>fMRI: responds more to music than to a wide range of non-music sounds (speech, environmental
+        sounds), across musical genres and in non-musicians. A nearby region responds most to
+        <strong>song</strong> (music with voice). Music is described as a uniquely human capacity</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tiny muted">The slides give the regions and conclusions; descriptions of the controls are the
+  standard design of these studies. Check the lecture recording for the specific figures shown.</p>
+
+  <h3 id="language">Language, and whether it is distinct from thought</h3>
+  <p>Language is universal and uniquely human, and has several components: <strong>phonology</strong> (sound
+  structure), <strong>orthography</strong> (written form), <strong>semantics</strong> (meaning),
+  <strong>syntax</strong> (structure). It relies on a <strong>network of interconnected regions, primarily in
+  the left frontal and left temporal lobes</strong>, found reliably with the contrast <em>words &gt;
+  non-words</em> ("Smart" vs "Smrat") — the same subtraction logic again.</p>
+
+  <div class="grid2">
+    <div class="box intuition"><span class="label">Whorfian hypothesis</span><p style="margin-bottom:0">Language is
+      <em>not</em> distinct from thought: the structure of a language directly shapes how its speakers perceive and
+      think. Example: the Dani people, with a very small colour vocabulary, categorise colours differently from
+      English speakers.</p></div>
+    <div class="box key"><span class="label">Recent studies: distinct</span><p style="margin-bottom:0">Language can make
+      some categories more <em>salient</em>, but that doesn't mean you need language to think. Two lines of evidence
+      below say the language network is specific to language, not reasoning.</p></div>
+  </div>
   <ul>
-    <li>A <strong>speech (phoneme) selective region</strong> sits near A1; speech has been reconstructed
-      from these regions using ECoG.</li>
-    <li>A <strong>music-selective region</strong> also sits near A1 — fMRI shows a stronger response to
-      music than to non-musical sounds — with a nearby song-selective region.</li>
-    <li>Language relies on a <strong>network</strong>, mainly left frontal and left temporal, and the
-      evidence that language is distinct from thought (global aphasia with intact cognition; Williams
-      syndrome with low IQ and relatively intact language) is a double dissociation of the same form you
-      met in <a href="colour-pathways.html">the two visual pathways</a>.</li>
+    <li><strong>Neuroimaging:</strong> the language network responds to language but not to non-linguistic reasoning
+      tasks (arithmetic, logic, music, working memory).</li>
+    <li><strong>Patients:</strong> a stroke to the left temporal lobe can cause <strong>global aphasia</strong> —
+      very poor language — while the patient retains impressive cognitive abilities (reasoning, arithmetic,
+      navigation). Language lost, thought intact: a dissociation. (The reverse pattern — relatively intact language
+      with impaired general cognition, as in Williams syndrome — completes a double dissociation, the same logic as
+      <a href="dissociations.html">Ch. 5</a>.)</li>
+    <li><strong>Semantic maps:</strong> participants listened to natural speech in the scanner; models fit to the data
+      showed that <strong>all semantic categories are represented and distributed across the language network</strong>,
+      not in one "meaning centre". Combining neuroimaging with AI, researchers can now decode the gist of what someone is
+      hearing or thinking from these responses — with the ethical questions of <a href="neuroai.html">Ch. 14</a>.</li>
   </ul>
 
   <h2 id="problems">7. Problems</h2>

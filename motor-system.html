@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The motor system &amp; BMIs · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="motor-system">
+<main>
+
+  <div class="eyebrow">Part VII · Touch &amp; action</div>
+  <h1>The motor system &amp; brain–machine interfaces</h1>
+  <p class="subtitle">How the action algorithm is built: M1 issues direction and force, a two-neuron chain carries it to
+  the muscle, and each box of the loop has an address. Then the payoff — reading M1 well enough to move a robot arm.</p>
+
+  <div data-toc></div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>M1</strong> (precentral gyrus, just in front of S1) has a <strong>somatotopy</strong> — a motor homunculus.</li>
+      <li><strong>Corticospinal tract</strong>: <strong>upper motor neuron</strong> (cell body in M1) &rarr; pons &rarr; medulla
+        (crosses) &rarr; spinal cord &rarr; synapses on a <strong>lower motor neuron</strong> &rarr; muscle. Distal muscles do fine
+        dexterous work; proximal muscles do posture.</li>
+      <li><strong>M1 cells encode direction and amount of force.</strong> Each has a <strong>tuning curve</strong> peaking at its
+        preferred direction. Cells "vote" for their preferred direction, weighted by firing; the vote sum is the
+        <strong>population vector</strong>, which points where the arm goes.</li>
+      <li><strong>Lesions by level:</strong> M1 stroke &rarr; <strong>hemiparesis</strong> (opposite side weak); pons &rarr;
+        <strong>locked-in syndrome</strong>; <strong>ALS</strong> &rarr; upper <em>and</em> lower motor neurons die;
+        <strong>muscular dystrophy</strong> &rarr; the muscle itself.</li>
+      <li><strong>The loop's addresses:</strong> M1 = command; cerebellum = feedforward prediction (loss &rarr;
+        <strong>cerebellar ataxia</strong>, steering by delayed feedback); basal ganglia = evaluating the value of actions;
+        <strong>SPL</strong> = visual goals; <strong>IPL</strong> = motor goals; S1 = feedback.</li>
+      <li><strong>TMS</strong> over M1 makes a muscle twitch (motor-evoked potential): its delay measures conduction time, its
+        size measures corticospinal excitability.</li>
+      <li><strong>BMI:</strong> build an <strong>encoding model</strong> (movement &rarr; neural activity) while the subject moves,
+        then run the <strong>decoding model</strong> (neural activity &rarr; movement). For people who can't move: imagined movement.
+        1D lever (1999) &rarr; 2D cursor (2002) &rarr; 3D robot arm (2004) &rarr; humans &rarr; speech BMIs.</li>
+      <li><strong>CPGs</strong> — spinal circuits that generate rhythmic patterns (walking) without sensory feedback or brain input.</li>
+    </ul>
+  </div>
+
+  <h2 id="pathway">1. From M1 to muscle</h2>
+
+  <p>Penfield found two strips either side of the central sulcus. Stimulate behind it (S1) and the patient <em>feels</em> a touch;
+  stimulate in front (<strong>primary motor cortex, M1</strong>, precentral gyrus) and a body part <em>moves</em>. M1 also has a
+  somatotopy, mirroring S1's homunculus: legs near the top of the head, then trunk, arm, hand, face, with the hand and mouth given
+  the most territory.</p>
+
+  <p>From M1, the command runs down a two-neuron chain, the <strong>motor pathway</strong>:</p>
+  <ol>
+    <li><strong>Upper motor neuron</strong> — cell body in M1; its axon descends in the <strong>corticospinal tract</strong> through
+      the <strong>pons</strong> and <strong>medulla</strong> (where most fibres cross to the other side) into the spinal cord.</li>
+    <li><strong>Lower motor neuron</strong> — cell body in the spinal cord; its axon leaves the cord and synapses on the muscle. The
+      lecture's slide distinguishes lower motor neurons that go to <strong>fine dexterous muscles (distal</strong> — fingers) from
+      those that go to <strong>postural muscles (proximal</strong> — trunk, shoulders).</li>
+  </ol>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · Click a lesion site</div>
+    <svg viewBox="0 0 680 300" role="img" aria-label="Motor pathway from M1 through pons, medulla and spinal cord to muscle, with clickable lesion sites">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="40" y="20" width="130" height="44" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/><text x="105" y="40" fill="var(--ink)">M1</text><text x="105" y="55" fill="var(--ink-mute)" font-size="10">upper motor neuron</text>
+        <rect x="40" y="90" width="130" height="36" rx="8" fill="var(--panel)" stroke="var(--line-2)"/><text x="105" y="113" fill="var(--ink)">pons</text>
+        <rect x="40" y="150" width="130" height="36" rx="8" fill="var(--panel)" stroke="var(--line-2)"/><text x="105" y="167" fill="var(--ink)">medulla</text><text x="105" y="180" fill="var(--ink-mute)" font-size="10">crosses</text>
+        <rect x="40" y="210" width="130" height="44" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.6"/><text x="105" y="230" fill="var(--ink)">spinal cord</text><text x="105" y="245" fill="var(--ink-mute)" font-size="10">lower motor neuron</text>
+        <rect x="230" y="210" width="100" height="44" rx="8" fill="var(--panel)" stroke="var(--rose)" stroke-width="1.6"/><text x="280" y="236" fill="var(--ink)">muscle</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.6" fill="none"><path d="M105 64 V88"/><path d="M105 126 V148"/><path d="M105 186 V208"/><path d="M170 232 H228"/></g>
+      <g id="lesionDots" font-size="13" text-anchor="middle"></g>
+      <foreignObject x="360" y="20" width="310" height="270"><div xmlns="http://www.w3.org/1999/xhtml" id="lesInfo" style="font-size:13.5px;line-height:1.45;color:var(--ink)">Click a red ✕ to place a lesion.</div></foreignObject>
+    </svg>
+    <div class="caption">Schematic of the lecture's motor-pathway slide; the ✕ marks are the four lesion sites the lecture uses.
+    What to notice: moving the lesion one stop down the chain changes the disease completely — cortex gives one-sided weakness,
+    pons spares only the eyes, losing both neuron types gives ALS, and losing the muscle itself gives muscular dystrophy.</div>
+  </div>
+
+  <h3 id="tms">Transcranial magnetic stimulation (TMS)</h3>
+  <p>TMS is a coil held over the scalp. A brief, strong magnetic pulse induces a current in the cortex underneath. The lecture's
+  demo varies <strong>threshold</strong> (how strong a pulse is needed for a twitch), <strong>position</strong> (move the coil along
+  M1 and a different body part twitches — the motor homunculus) and <strong>side</strong> (stimulate the left hemisphere, the
+  <em>right</em> hand twitches, because the tract crosses). The twitch, recorded from the muscle with EMG, is a
+  <strong>motor-evoked potential (MEP)</strong>, and it gives two measures <span class="pill">beyond the slides</span>:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Measure</th><th>What it tells you</th><th>Study-guide use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Latency</strong> — time from pulse to MEP</td><td>How long the signal takes to travel cortex &rarr; muscle (conduction
+        delay)</td><td><strong>Aging:</strong> latencies are longer in older adults, so their feedback and command loops are slower —
+        more reason to rely on prediction</td></tr>
+      <tr><td><strong>Amplitude</strong> — size of the MEP</td><td>How excitable the corticospinal pathway is right now</td>
+        <td><strong>Movement preparation:</strong> pulses delivered while someone prepares a cued movement show excitability changing
+        before any movement — held in check during the wait, then rising just before the movement starts</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tiny muted">The slides show only the demo; the two applications come from the study-guide question and are standard
+  uses of TMS. Check your lecture notes for the specific study the lecturer showed.</p>
+
+  <h2 id="encoding">2. How M1 encodes movement</h2>
+
+  <p>In the <strong>center-out reaching task</strong>, a monkey moves a handle from the centre to one of eight targets arranged in a
+  circle while an electrode records one M1 neuron. Plot spikes for each trial (a raster: rows are trials, dots are action
+  potentials) and a pattern appears: the cell fires most for, say, leftward reaches, a bit for up-left and down-left, and barely at
+  all for rightward ones. Plot firing rate against direction and you get its <strong>tuning curve</strong>, broad and peaked at the
+  cell's <strong>preferred direction</strong>.</p>
+
+  <div class="box defn">
+    <span class="label">What M1 cells encode</span>
+    <p style="margin-bottom:0"><strong>The direction and amount of muscular force.</strong> A single cell is broadly tuned — it
+    fires for a wide range of directions — so one cell can't tell you where the arm is going. The lecture's answer is to count
+    votes.</p>
+  </div>
+
+  <div class="box defn">
+    <span class="label">Population vector</span>
+    <p style="margin-bottom:0">Each cell is an arrow pointing in its preferred direction, with length set by how strongly it is
+    firing (above baseline). <strong>Each cell "votes" on which direction to move in.</strong> Add all the arrows head to tail; the
+    sum — the <strong>population vector</strong> — points in the direction of the movement. The lecture's slide shows about 80 M1
+    cells summing to a vector that matches the reach.</p>
+  </div>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · Let the cells vote</div>
+    <canvas id="pvCanvas" style="width:100%;display:block" aria-label="Population vector from cosine-tuned M1 cells"></canvas>
+    <div class="controls">
+      <label>Reach direction
+        <input type="range" id="pvDir" min="0" max="359" step="1" value="135" data-out="pvDv" data-fmt="int">
+        <span class="val" id="pvDv"></span>&deg;</label>
+      <label>Cells
+        <input type="range" id="pvN" min="2" max="80" step="1" value="16" data-out="pvNv" data-fmt="int">
+        <span class="val" id="pvNv"></span></label>
+      <label>Noise
+        <input type="range" id="pvNoise" min="0" max="1" step="0.05" value="0.3" data-out="pvNsv" data-dp="2">
+        <span class="val" id="pvNsv"></span></label>
+      <button class="btn" id="pvLes">Lesion half the cells</button>
+      <button class="btn" id="pvReset">Restore</button>
+    </div>
+    <div class="out" id="pvOut"></div>
+    <div class="caption">Each thin arrow is one cell, pointing at its preferred direction and scaled by how far above baseline it
+    fires. Firing follows a cosine tuning curve plus random noise. The thick orange arrow is the sum (population vector); the gold
+    tick is the true reach. What to notice: with many cells the vector lands within a few degrees of the reach even with noise; drop
+    to 2–3 cells and noise throws it off. Lesion half the cells and the estimate barely moves — a population code degrades
+    gracefully, which is one reason the brain can lose neurons and still move, and why a BMI that records only a sample of cells can
+    still decode direction.</div>
+  </div>
+
+  <h2 id="lesions">3. Lesions along the pathway</h2>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Condition</th><th>Where</th><th>What the patient experiences</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hemiparesis</strong></td><td>Stroke in <strong>M1</strong> (or its descending fibres)</td><td>Weakness on <em>one
+        side</em> of the body — the side opposite the stroke, because the tract crosses. M1 issues force and direction, so that is what is
+        lost</td></tr>
+      <tr><td><strong>Locked-in syndrome</strong></td><td>Stroke in the <strong>pons</strong></td><td>Complete paralysis of nearly all
+        voluntary muscles. Fully conscious, thinks and feels normally, but can usually move only the eyes (vertical movements and blinks).
+        Communicates by blinking letter by letter</td></tr>
+      <tr><td><strong>ALS</strong></td><td><strong>Upper and lower motor neurons</strong> degenerate</td><td>Progressive muscle wasting,
+        paralysis, eventually death. Sensation and cognition largely spared. Stephen Hawking communicated with his cheek muscles</td></tr>
+      <tr><td><strong>Muscular dystrophy</strong></td><td>The <strong>muscle</strong></td><td>Genetic disorders: mutations in genes that
+        maintain muscle structure &rarr; progressive weakness and loss of muscle. The nervous system is fine</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box intuition">
+    <span class="label">Why the pons gives locked-in syndrome</span>
+    <p style="margin-bottom:0">The pons is a bottleneck: almost every descending motor fibre — to the limbs (corticospinal) and to the
+    face, tongue and throat — squeezes through its front (ventral) part. A small stroke there severs nearly all voluntary output at
+    once. But the pathways for consciousness (higher up, plus the reticular activating system's arousal signals, see
+    <a href="consciousness.html#ras">Ch. 22</a>), for sensation (further back) and for vertical eye movements (controlled from the
+    midbrain, above the lesion) survive. The result is a fully aware person who can't move. The challenges: being taken for
+    unconscious, slow and exhausting communication, total dependence on care — and the reason motor BMIs matter.</p>
+  </div>
+
+  <h2 id="loop">4. Where each box of the loop lives</h2>
+
+  <p>The action algorithm from <a href="action.html#goals">Ch. 17</a> has an address for every box:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Algorithmic role</th><th>Region</th><th>What damage does</th></tr></thead>
+    <tbody>
+      <tr><td>Motor command (force, direction)</td><td><strong>M1</strong></td><td>Hemiparesis</td></tr>
+      <tr><td>Feedforward prediction</td><td><strong>Cerebellum</strong></td><td>Cerebellar ataxia</td></tr>
+      <tr><td>Utility evaluator (value of actions)</td><td><strong>Basal ganglia</strong></td><td>Parkinson's / Huntington's</td></tr>
+      <tr><td>Goals</td><td><strong>SPL</strong> (visual goals), <strong>IPL</strong> (motor goals)</td><td>Optic ataxia (SPL); trouble with
+        familiar actions (IPL)</td></tr>
+      <tr><td>Sensory feedback</td><td><strong>S1</strong></td><td>Loss of touch / proprioception</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="cerebellum">Cerebellum: predicting the consequences of action</h3>
+  <p>Much of what we know comes from World War I. The helmets of the time protected the top of the head but left the back exposed,
+  so many soldiers survived bullet wounds to the cerebellum, and neurologists (notably Gordon Holmes) documented what followed:
+  <strong>cerebellar ataxia</strong> — under- and overshooting of movement caused by <strong>impaired sensory prediction</strong>.
+  Without the feedforward model, <strong>movement relies on delayed proprioceptive and visual feedback rather than anticipatory motor
+  commands</strong>. The hand heads for the target, the error is noticed late, the correction overshoots, and it oscillates. You can
+  run this yourself in the <a href="neurodegeneration.html#cerebellum">delayed-feedback ataxia simulator in Ch. 7</a>; the stick-balancing
+  figure in <a href="action.html#delays">Ch. 17</a> is the same failure.</p>
+
+  <h3 id="basal-ganglia">Basal ganglia: evaluating the value of actions</h3>
+  <p>The basal ganglia decide which candidate actions are worth releasing. The lecture's image is a <strong>dam</strong> holding back
+  every possible action:</p>
+  <ul>
+    <li><strong>Parkinson's disease — the dam is too high:</strong> every action is inhibited (slowness, rigidity, freezing). Loss of
+      dopamine weakens the Go pathway.</li>
+    <li><strong>Huntington's disease — the dam is too low:</strong> every action is selected (chorea). Degeneration of the No-Go pathway.</li>
+  </ul>
+  <p>The circuit — Go and No-Go pathways, dopamine, DBS — is worked through with a simulator in
+  <a href="neurodegeneration.html">Ch. 7</a>.</p>
+
+  <h3 id="parietal">Parietal cortex: representing goals</h3>
+  <div class="grid2">
+    <div class="box defn"><span class="label">Superior parietal lobe (SPL)</span><p style="margin-bottom:0">Represents
+      <strong>visual goals</strong> — where the target is, in the dorsal stream. Damage produces optic ataxia.</p></div>
+    <div class="box defn"><span class="label">Inferior parietal lobe (IPL)</span><p style="margin-bottom:0">Represents
+      <strong>motor goals</strong> — the lecture's demo of familiar actions (pantomime brushing your teeth). Damage makes skilled,
+      familiar actions hard to produce even though strength is intact (apraxia, see <a href="consciousness.html#alien-hand">Ch. 22</a>).</p></div>
+  </div>
+
+  <h2 id="bmi">5. Brain–machine interfaces</h2>
+
+  <div class="box defn">
+    <span class="label">Brain–machine interface (BMI)</span>
+    <p style="margin-bottom:0">A system that reads neural activity and uses it to control an external device. It uses the two model
+    directions from <a href="neuroai.html#encoding-decoding">NeuroAI</a>: an <strong>encoding model</strong> uses movements to explain brain
+    activity; a <strong>decoding model</strong> uses brain activity to produce movements.</p>
+  </div>
+
+  <p>The recipe in animals has two phases. First the animal moves normally while the experimenter records neurons and fits an
+  encoding model. Then the device is switched over to brain control, running the decoding model — the animal now moves the device
+  with activity alone. The lecture's progression:</p>
+
+  <div class="scroll-x"><table>
+    <thead><tr><th>Year</th><th>System</th><th>Neurons</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>1999</td><td>1D lever, rodent</td><td>24 (M1)</td><td>Animal pushes lever with its arm (encoding), then lever switched to brain control (decoding)</td></tr>
+      <tr><td>2002</td><td>2D cursor, monkey</td><td>~100</td><td>Joystick block builds the encoding model, then brain-controlled cursor</td></tr>
+      <tr><td>2004</td><td>3D robot arm, monkey</td><td>~150</td><td>Monkey grabs targets with its arm, then robot arm under brain control</td></tr>
+      <tr><td>2006</td><td>1D &amp; 2D human control</td><td>—</td><td>Paralysed human controls a cursor</td></tr>
+      <tr><td>2011</td><td>3D human control</td><td>—</td><td>Robot arm controlled by a person with paralysis</td></tr>
+      <tr><td>2021</td><td>Communication BMI trained on <strong>imagined handwriting</strong></td><td>~500</td><td>Decodes imagined letters</td></tr>
+      <tr><td>2023</td><td><strong>Speech BMI</strong> trained on attempted and imagined speech</td><td>—</td><td>Recording near speech-motor cortex (Broca's area region)</td></tr>
+      <tr><td>2025</td><td>Speech BMI</td><td>—</td><td>About 30 words per minute, versus about 160 for normal speech</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tiny muted">Years, neuron counts and speeds as given on the slides. The slides label the 1999 animal as a mouse; the original
+  study used rats.</p>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Think it through</span>The lecture's question: how do you build a BMI for someone who can't move?</div>
+    <div class="g-body"><p>The animal recipe needs a phase where the subject <em>moves</em>, so you can fit the encoding model. A person
+    with ALS or locked-in syndrome can't. What do you do?</p></div>
+    <details class="step"><summary>Step 1 — What does the encoding model actually need?</summary><div><p>Paired data: neural activity
+    and the movement it corresponds to. The movement doesn't have to happen — you just need to know what the person was <em>trying</em> to
+    do at each moment.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p><strong>Build the encoding model from imagined (or attempted)
+    movements.</strong> Show a cursor moving and ask the person to imagine moving it with their hand; record M1 and pair activity with
+    the cued movement. This works because of a fact from <a href="neuroplasticity.html">Ch. 19</a>: <strong>cortical maps are stable</strong>
+    in adults (limited plasticity), so years after paralysis M1's hand area still codes hand movements. The 2021 handwriting BMI is the
+    same trick — imagined letters.</p></div></details>
+  </div>
+
+  <h2 id="spinal">6. Spinal cord stimulation and central pattern generators</h2>
+  <p><strong>Spinal cord stimulation</strong> — electrodes over the lumbar spinal cord, stimulating in time with intended steps —
+  increases coordination and strength in people with spinal cord injury, some of whom walk again with support. Why does stimulating the
+  cord work at all, when the brain's commands can't get through? Because the cord isn't just a cable.</p>
+
+  <div class="box defn">
+    <span class="label">Central pattern generators (CPGs)</span>
+    <p style="margin-bottom:0">Neural circuits within the spinal cord that can produce rhythmic motor patterns — walking, running,
+    scratching — <strong>without requiring sensory feedback or direct input from the brain</strong>.</p>
+  </div>
+
+  <p>Evidence <span class="pill">beyond the slides</span>:</p>
+  <ul>
+    <li><strong>Spinal animals step.</strong> Cats whose spinal cord has been cut from the brain, held over a moving treadmill, produce
+      coordinated alternating stepping — the rhythm must come from the cord.</li>
+    <li><strong>Fictive locomotion.</strong> With the muscles paralysed (so no movement and no sensory feedback), the motor nerves still
+      fire in a walking rhythm. Feedback isn't needed to generate the pattern, only to adjust it.</li>
+    <li><strong>Newborn stepping reflex.</strong> Held upright with feet on a surface, newborns make stepping movements long before cortical
+      control of walking matures.</li>
+    <li><strong>Headless chickens run.</strong> The grim farmyard version of the same point.</li>
+  </ul>
+  <p>Spinal cord stimulation and the BMI work fit together as a <strong>neuromuscular interface</strong>: decode intent from cortex,
+  then stimulate the cord's CPGs below an injury to turn that intent into steps.</p>
+
+  <h2 id="marr">7. The exercise: apply Marr's levels</h2>
+  <p>The study guide's exercise: apply Marr's three levels to touch &amp; proprioception and to action. Here is the full answer to check
+  against:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Level</th><th>Touch &amp; proprioception</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Computational</strong></td><td>Discriminate texture, material, objects; dexterity; know body position</td><td>Affect
+        the world: communicate, forage, reproduce, express</td></tr>
+      <tr><td><strong>Algorithmic</strong></td><td>Perception = input &times; prediction; feedforward model + comparator</td><td>Sensory input,
+        predictions, costs (error, energy, effort), rewards (discounting), goals; utility = reward &minus; cost</td></tr>
+      <tr><td><strong>Implementation</strong></td><td>Mechanoreceptors, spindles, tendon organs &rarr; myelinated afferents &rarr; spinal
+        cord &rarr; brainstem &rarr; thalamus &rarr; S1</td><td>M1 &rarr; corticospinal tract &rarr; lower motor neuron &rarr; muscle; cerebellum,
+        basal ganglia, SPL/IPL; spinal CPGs</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="problems">8. Problems</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Compute a population vector by hand</div>
+    <div class="g-body"><p>Four M1 cells have preferred directions 0&deg; (right), 90&deg; (up), 180&deg; (left), 270&deg; (down). On one
+    reach their firing above baseline is: right-cell 2, up-cell 6, left-cell 0, down-cell 0 (spikes/s). Which way did the arm move?</p></div>
+    <details class="step"><summary>Step 1 — What's being asked?</summary><div><p>Sum the votes: each cell contributes its firing rate times a
+    unit arrow in its preferred direction.</p></div></details>
+    <details class="step"><summary>Step 2 — Sum the components</summary><div><p>x = 2&middot;cos 0&deg; + 6&middot;cos 90&deg; + 0 + 0 = 2.
+    y = 2&middot;sin 0&deg; + 6&middot;sin 90&deg; = 6.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>The vector is (2, 6): direction = atan(6/2) &asymp; <strong>71.6&deg;</strong>,
+    mostly up and a little right. No single cell prefers 71.6&deg; — the direction exists only in the population. That is the point of the
+    population vector, and the reason recording one neuron isn't enough for a BMI.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Same symptom, different site</div>
+    <div class="g-body"><p>Three patients can't lift their right arm. (A) Also can't move the right leg or the right side of the lower face;
+    alert and talking. (B) Can't move anything except the eyes; answers questions correctly by blinking. (C) Weakness began in the right
+    hand two years ago and has spread to both arms and the tongue, with visible muscle twitching and wasting; sensation normal.</p></div>
+    <details class="step"><summary>Answer</summary><div><p>(A) <strong>Left M1 stroke</strong> &rarr; right hemiparesis. (B)
+    <strong>Pontine stroke</strong> &rarr; locked-in syndrome. (C) <strong>ALS</strong> — progressive, spreading, both wasting and twitching
+    (lower motor neuron signs) with upper motor neuron involvement, sensation spared. The skill tested: the extent and time course of the
+    weakness locate the lesion.</p></div></details>
+  </div>
+
+  <h2 id="check">9. Check yourself</h2>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">A single M1 neuron fires most for leftward reaches. Can you decode reach direction from it alone?</div>
+    <button class="opt">Yes — high firing always means left</button>
+    <button class="opt">Yes, if you also record its tuning curve</button>
+    <button class="opt">Not reliably — it's broadly tuned, so a given rate fits several directions and forces; you need the population</button>
+    <button class="opt">No, because M1 only encodes force, not direction</button>
+    <div class="why"><strong>Why:</strong> broad tuning means moderate firing could mean up-left or down-left, or a weak leftward push.
+    M1 cells encode direction <em>and</em> amount of force, so the population vector is what disambiguates.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">Locked-in syndrome typically spares…</div>
+    <button class="opt">consciousness, sensation and vertical eye movements</button>
+    <button class="opt">limb movement but not speech</button>
+    <button class="opt">only the cerebellum</button>
+    <button class="opt">nothing — the patient is in a coma</button>
+    <div class="why"><strong>Why:</strong> the ventral pons carries the motor output; awareness, sensation and vertical eye control use routes
+    that bypass the lesion. Mistaking these patients for unconscious is the clinical danger.</div>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="q">In BMI terms, a model that takes recorded M1 activity and outputs cursor velocity is…</div>
+    <button class="opt">an encoding model</button>
+    <button class="opt">a central pattern generator</button>
+    <button class="opt">a tuning curve</button>
+    <button class="opt">a decoding model</button>
+    <div class="why"><strong>Why:</strong> decoding = brain &rarr; behaviour. The encoding model goes the other way (movement &rarr;
+    activity) and is the one fitted first, during real or imagined movement.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">Which finding is the strongest evidence for central pattern generators?</div>
+    <button class="opt">M1 has a somatotopic map</button>
+    <button class="opt">Rhythmic stepping in an animal whose spinal cord is disconnected from the brain</button>
+    <button class="opt">People walk at an energy-minimising speed</button>
+    <button class="opt">TMS over M1 makes the leg twitch</button>
+    <div class="why"><strong>Why:</strong> a CPG is defined by generating rhythm without the brain (and without feedback); the spinal
+    preparation removes the brain and the rhythm stays.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  // ---------- Figure 1: clickable lesions ----------
+  const sites = [
+    { x: 185, y: 42, t: "Lesion in M1 → hemiparesis", d: "Stroke in primary motor cortex. Weakness on the <strong>opposite</strong> side of the body (the tract crosses in the medulla). Mostly the hand and face if a small patch is hit, because they have the most M1 territory." },
+    { x: 185, y: 108, t: "Lesion in the pons → locked-in syndrome", d: "Nearly all voluntary output passes through the ventral pons. Paralysis of nearly all voluntary muscles; consciousness, sensation and vertical eye movements spared. Communicates by blinking." },
+    { x: 185, y: 232, t: "Upper + lower motor neurons → ALS", d: "Progressive degeneration of both neurons in the chain: muscle twitching and wasting (lower), stiffness (upper), spreading paralysis, eventually death. Sensation and cognition largely spared." },
+    { x: 280, y: 270, t: "The muscle → muscular dystrophy", d: "Genetic mutations in genes that maintain muscle structure. Progressive weakness and muscle loss with an intact nervous system — the command arrives, the muscle can't deliver." },
+  ];
+  const g = document.getElementById("lesionDots"), info = document.getElementById("lesInfo");
+  sites.forEach(s => {
+    const t = SG.el("text", { x: s.x, y: s.y + 5, fill: "var(--rose)", "font-weight": 700, style: "cursor:pointer", "font-size": 18 }, "✕");
+    t.addEventListener("click", () => { info.innerHTML = `<strong>${s.t}</strong><br>${s.d}`; });
+    g.appendChild(t);
+  });
+
+  // ---------- Figure 2: population vector ----------
+  const cv = document.getElementById("pvCanvas"), dir = document.getElementById("pvDir"), N = document.getElementById("pvN"), noise = document.getElementById("pvNoise"), out = document.getElementById("pvOut");
+  let alive = null, prefs = [], jitter = [];
+  const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function rebuild() {
+    const n = +N.value; prefs = Array.from({ length: n }, (_, i) => (i / n) * 2 * Math.PI + 0.2);
+    jitter = prefs.map(() => randn()); alive = prefs.map(() => true); draw();
+  }
+  function draw() {
+    const W = cv.clientWidth || 600, H = 300; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + "px";
+    const c = cv.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), gold = SG.css("--gold");
+    const cx = W / 2, cy = H / 2, R = 110, th = +dir.value * Math.PI / 180, nz = +noise.value;
+    c.strokeStyle = ink; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+    let sx = 0, sy = 0, count = 0;
+    prefs.forEach((p, i) => {
+      if (!alive[i]) return;
+      const r = Math.max(0, 1 + Math.cos(th - p) + nz * jitter[i]) ; // baseline 1, modulation 1, noise
+      const above = r - 1; sx += above * Math.cos(p); sy += above * Math.sin(p); count++;
+      const L = Math.max(0, r) * R / 2.2;
+      c.strokeStyle = tea; c.globalAlpha = 0.65; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + L * Math.cos(p), cy - L * Math.sin(p)); c.stroke(); c.globalAlpha = 1;
+    });
+    c.strokeStyle = gold; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + (R + 6) * Math.cos(th), cy - (R + 6) * Math.sin(th)); c.lineTo(cx + (R + 22) * Math.cos(th), cy - (R + 22) * Math.sin(th)); c.stroke();
+    const est = Math.atan2(sy, sx), mag = Math.hypot(sx, sy);
+    if (mag > 1e-6) {
+      c.strokeStyle = acc; c.lineWidth = 5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R * 0.95 * Math.cos(est), cy - R * 0.95 * Math.sin(est)); c.stroke();
+    }
+    let err = Math.abs(((est - th) * 180 / Math.PI + 540) % 360 - 180);
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText(`${count} cells voting`, 16, 22);
+    out.textContent = `true reach ${(+dir.value)}° · population vector ${((est * 180 / Math.PI + 360) % 360).toFixed(0)}° · error ${err.toFixed(0)}°`;
+  }
+  dir.addEventListener("input", draw); noise.addEventListener("input", draw); N.addEventListener("input", rebuild);
+  document.getElementById("pvLes").onclick = () => { alive = alive.map(a => a && Math.random() > 0.5); draw(); };
+  document.getElementById("pvReset").onclick = rebuild;
+  document.addEventListener("themechange", draw); window.addEventListener("resize", draw);
+  rebuild();
+});
+</script>
+</body>
+</html>

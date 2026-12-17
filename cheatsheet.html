@@ -11,16 +11,17 @@
 <main>
 
   <div class="eyebrow">Reference</div>
-  <h1>One-page cheat sheet</h1>
-  <p class="subtitle">Everything testable from Lectures 1–9 in compressed form. Use it to check yourself, not to
-  learn from — each section heading names the chapters that explain it.</p>
+  <h1>Whole-course cheat sheet</h1>
+  <p class="subtitle">Everything testable on the final, Lectures 1–23, in compressed form. Use it to check yourself the
+  night before, not to learn from — each section heading names the chapters that explain it.</p>
 
   <div data-toc></div>
 
   <h2 id="foundations">Foundations (Ch. 1–4)</h2>
   <div class="scroll-x"><table class="tight">
     <tr><td><strong>5 reasons</strong></td><td>Clinical (PD) · know thyself (change blindness) · culture (Shepard's tone, depth in art) · better AI (NeuroAI, CAPTCHA) · better robots</td></tr>
-    <tr><td><strong>Disciplines</strong></td><td>Cog psych = mental processes · cog neuro = how brain implements them · NeuroAI = neuro + AI</td></tr>
+    <tr><td><strong>Disciplines</strong></td><td>Cog psych = mental processes (behaviour) · cog neuro = how human brain implements them · systems neuro = circuits/pathways, often animal recordings · computational neuro = models · NeuroAI = neuro + AI</td></tr>
+    <tr><td><strong>Proprioception</strong></td><td>Sense of body position (spindles = length, tendon organs = force); eyes-closed finger-touch demo</td></tr>
     <tr><td><strong>Reading</strong></td><td>Phonological decoding (blick) vs orthographic recognition (colonel). Phonology damage → non-words fail, irregular words OK</td></tr>
     <tr><td><strong>Learning</strong></td><td>Active &gt; passive, but feels worse (effort + errors). Dunning–Kruger: know less → can't see what you don't know</td></tr>
     <tr><td><strong>Hierarchy</strong></td><td>Cell → circuit → cortical column → brain</td></tr>
@@ -49,7 +50,7 @@
     <tr><td><strong>Double dissociation</strong></td><td>Lesion A: X✗ Y✓; lesion B: Y✗ X✓. Fixes all three; supports parallel</td></tr>
     <tr><td><strong>Blood</strong></td><td>~20% of blood flow · 10 s blocked → unconscious. ACA frontal + parietal · MCA temporal + parietal · PCA occipital + temporal</td></tr>
     <tr><td><strong>Vessels</strong></td><td>Atherosclerosis (plaques) · AVM (artery→vein tangle) · aneurysm (bulge; clip or coil)</td></tr>
-    <tr><td><strong>Stroke</strong></td><td>Ischemic = blocked (clot, plaque) · hemorrhagic = burst. F.A.S.T.</td></tr>
+    <tr><td><strong>Stroke</strong></td><td>Ischemic = blocked (clot, plaque) · hemorrhagic = burst. F.A.S.T. = Face, Arms, Speech, Time. Sudden + focal (vs neurodegeneration: gradual + spreading)</td></tr>
     <tr><td><strong>Aphasia</strong></td><td>Broca's: production ✗, comprehension ✓, singing intact · Wernicke's: comprehension ✗, production ✓ (fluent)</td></tr>
     <tr><td><strong>TBI</strong></td><td>Direct force / coup–contrecoup → contusions (orbitofrontal → social regulation) · diffuse axonal injury (rotation shears axons → coma)</td></tr>
     <tr><td><strong>CTE</strong></td><td>Repeated trauma ± LOC; frontal tau. 1 headache/attention → 2 depression/explosivity/STM → 3 executive → 4 dementia/aggression</td></tr>
@@ -75,7 +76,8 @@
   </table></div>
   <p class="tiny">Faces: orientation-specific templates (Dutch politicians: 2 people, unfamiliar say 7) · inversion
   effect · FFA (1-back rules out body parts/curves/attention; Mooney inversion) · 150–170 ms · prosopagnosia (~2%)
-  vs object agnosia (CK: touch ✓, knowledge ✓) = double dissociation.</p>
+  vs object agnosia (CK: touch ✓, knowledge ✓) = double dissociation. ERP = averaged EEG locked to stimulus; N170 = face-sensitive
+  negativity ~170 ms, not necessarily FFA (inverse problem). Alternative FFA account: fine-grained discrimination / expertise.</p>
 
   <h2 id="vision">Vision (Ch. 9–12)</h2>
   <div class="scroll-x"><table class="tight">
@@ -95,7 +97,56 @@
     <tr><td><strong>Size constancy</strong></td><td>Perceived size = retinal size × perceived distance (Ames room fools distance)</td></tr>
     <tr><td><strong>Non-pictorial</strong></td><td>Motion parallax · accommodation · vergence (VR conflict) · binocular disparity → stereopsis (Wheatstone 1832); V1–V5</td></tr>
     <tr><td><strong>Motion</strong></td><td>Inferred (apparent motion). Solves: depth (parallax), objects (segmentation, biological motion), attention (silencing), action (optic flow, vection)</td></tr>
-    <tr><td><strong>MT/V5</strong></td><td>Lesion → akinetopsia (LM) · single cells tuned to direction/speed · fMRI flow &gt; noise · motion aftereffect (opposite direction)</td></tr>
+    <tr><td><strong>MT/V5</strong></td><td>Lesion → akinetopsia (LM) · single cells tuned to direction/speed · fMRI flow &gt; noise · motion aftereffect (opposite direction; Buddha expands after inward flow)</td></tr>
+    <tr><td><strong>Moving room</strong></td><td>Wall moves toward infant → optic flow says "falling forward" → infant sways/falls back: vision drives balance</td></tr>
+  </table></div>
+
+  <h2 id="colour-ai-hearing">Colour, NeuroAI, hearing &amp; language (Ch. 13–15)</h2>
+  <div class="scroll-x"><table class="tight">
+    <tr><td><strong>Colour</strong></td><td>3 cones (trichromacy, receptors) + opponent channels (red–green, blue–yellow, later stages) · light = illumination × reflectance → colour constancy, the Dress · sodium lamp = one wavelength → colours collapse · achromatopsia = cortical (V4) colour loss, cones fine</td></tr>
+    <tr><td><strong>Two streams</strong></td><td>Ventral = what (DF: agnosia, posting ✓) · dorsal = where/how (optic ataxia) = double dissociation · FFA faces, PPA places, LOC objects (intact &gt; scrambled), VWFA words (neuronal recycling) · simultanagnosia · topographical agnosia</td></tr>
+    <tr><td><strong>NeuroAI</strong></td><td>Encoding: stimulus → brain · decoding: brain → stimulus · voxel ≠ neuron (≈ hundreds of thousands of neurons) · CNN layers ↔ V1 → IT · supervised / self-supervised / language-supervised · stimulus optimization · blurry early vision → shape bias</td></tr>
+    <tr><td><strong>Hearing</strong></td><td>Sound = source × environment · sound constancy · cochlea (tonotopy; base high, apex low) → nerve → brainstem → thalamus → A1 (high–low–high) · each ear → both hemispheres · f₀ = pitch, harmonics, formants = vowel identity</td></tr>
+    <tr><td><strong>Speech / music</strong></td><td>Speech-selective region near A1 (phonemes; ECoG reconstruction) · music-selective region (+ song region) · language network = left frontal + temporal (words &gt; nonwords) · global aphasia with intact thought → language ≠ thought (vs Whorf)</td></tr>
+  </table></div>
+
+  <h2 id="touch-action">Touch, action &amp; plasticity (Ch. 16–19)</h2>
+  <div class="scroll-x"><table class="tight">
+    <tr><td><strong>Rule</strong></td><td>Perception = input × prediction (Bayes). Forward model + comparator: expected input suppressed, prediction error felt (tickle). Rabbit, size–weight, Pinocchio, hollow face</td></tr>
+    <tr><td><strong>Receptors</strong></td><td>Light touch · pressure · stretch · vibration · spindle (length) · Golgi tendon organ (force) · density → two-point discrimination</td></tr>
+    <tr><td><strong>Pathway</strong></td><td>Receptor → fast myelinated afferent (DRG) → spinal cord (same side) → medulla (crosses) → thalamus → S1 (homunculus). Touch fast &gt; vision &gt; pain slow. Dermatomes</td></tr>
+    <tr><td><strong>Lesions</strong></td><td>PIEZO2 · neuropathy (atherosclerosis), Guillain–Barré (PNS myelin) → sensory ataxia · herniated disc, SCI · S1 stroke, MS (CNS myelin). Restore: peripheral, spinal, S1 stimulation</td></tr>
+    <tr><td><strong>3 ataxias</strong></td><td>Sensory (no proprioception; vision helps) · optic (dorsal stream) · cerebellar (no prediction; delayed feedback)</td></tr>
+    <tr><td><strong>Action rules</strong></td><td>Input, predictions (30 ms in, 20 ms out; anticipatory postural adjustment), costs (signal-dependent noise → low force; energy → walk/run; effort → pre-crastination), rewards (temporal discounting → vigor; choking), goals (multi-level). Utility = reward − cost</td></tr>
+    <tr><td><strong>Motor system</strong></td><td>M1 somatotopy → UMN → corticospinal tract → pons → medulla (cross) → LMN → muscle. M1 cells: direction + force; tuning curves; population vector (votes). TMS: MEP latency = conduction, amplitude = excitability</td></tr>
+    <tr><td><strong>Motor lesions</strong></td><td>M1 → hemiparesis · pons → locked-in · ALS = UMN + LMN · muscular dystrophy = muscle · cerebellum = prediction · BG = value (PD dam too high, HD too low) · SPL visual goals, IPL motor goals</td></tr>
+    <tr><td><strong>BMI</strong></td><td>Encoding (move → activity) then decoding (activity → device). 1D 1999 → 2D 2002 → 3D 2004 → humans 2006/2011 → handwriting 2021 → speech 2023/2025 (~30 vs 160 wpm). Humans: imagined movement + stable maps. CPGs = spinal rhythm without brain/feedback</td></tr>
+    <tr><td><strong>Plasticity early</strong></td><td>Blind V1 reads Braille (PET) · blind FFA/PPA respond to face/scene sounds · foot artists' toe maps · one-handers' hand area taken by used body parts · hemispherectomy: either hemisphere ~85% faces + words vs 95% (plasticity + cortical crowding)</td></tr>
+    <tr><td><strong>Plasticity late</strong></td><td>Amputees keep finger maps (more preserved → phantom pain) · monkey "reorganisation" = unmasking under winner-take-all · less neurogenesis, myelination/pruning done · juggling (MT grey, dorsal white), taxi drivers (hippocampus), Third Thumb (hand map shrinks)</td></tr>
+    <tr><td><strong>Split brain vs hemispherectomy</strong></td><td>Left-field face → right hemisphere. R hemispherectomy: not seen. Callosotomy: seen + left hand can point, but can't say it</td></tr>
+  </table></div>
+
+  <h2 id="attention-control">Attention, control &amp; consciousness (Ch. 20–22)</h2>
+  <div class="scroll-x"><table class="tight">
+    <tr><td><strong>Attention</strong></td><td>Select + filter. Stroop (word vs ink) · Flanker (neighbours) · Simon (location vs response side) · selectivity + capacity → change blindness, attentional blink</td></tr>
+    <tr><td><strong>4 dimensions</strong></td><td>Selective/divided · feature/spatial · covert (no eyes)/overt · exogenous (automatic, pop-out)/endogenous (voluntary, conjunction search). Posner cueing</td></tr>
+    <tr><td><strong>Neural</strong></td><td>Before stimulus: primed hemisphere ↑ BOLD in V1 · during: ↑ signal. Dorsal (voluntary) = IPS, SPL, FEF · ventral (automatic) = TPJ, VFC</td></tr>
+    <tr><td><strong>Neglect</strong></td><td>Right MCA → ignore left; extinction under competition; global vs local frames; imagined scenes + number line; burning house (processed, unaware). Accounts: attentional vs representational; right-dominance via specialisation or competition. Split-brain: no bimanual interference</td></tr>
+    <tr><td><strong>Control</strong></td><td>Goals → action; PFC matures last. Dysexecutive syndrome (Penfield's sister, EVR). WCST perseveration = knowledge–action dissociation. Task-switch cost. Multiple-demand network</td></tr>
+    <tr><td><strong>Models</strong></td><td>Guided Activation: PFC biases weak colour pathway over strong word pathway · DLPFC abstract rule cells (2 cues/rule, delay) · hierarchy: goal → subgoal → movement (coffee); rostral = abstract</td></tr>
+    <tr><td><strong>Monitoring</strong></td><td>ERN (medial frontal, ~100 ms after errors) + post-error slowing · ACC = conflict (fMRI: DLPFC at instruction, ACC at conflict) · akinetic mutism = ability ✓ motivation ✗ · EVC = expected reward − cost of control (↑ reward → ↑ control)</td></tr>
+    <tr><td><strong>Consciousness</strong></td><td>Awareness of self + environment. Without awareness: neglect, priming, DF, split-brain, alien hand / left apraxia. Binocular rivalry = no-report</td></tr>
+    <tr><td><strong>Global workspace</strong></td><td>Broadcast to all systems; attention gates; PFC admits. Sensory linear vs workspace all-or-none; PFC neurons track seen; PFC stimulation ↑ seeing. Driving/pedestrian</td></tr>
+    <tr><td><strong>For / clinic</strong></td><td>Cognitive control vs metacognition (self-narrative, shared). Free will: activity precedes awareness. RAS = brainstem arousal gateway. Tennis/house fMRI · local/global oddball, P300, N400 · sniff response</td></tr>
+  </table></div>
+
+  <h2 id="motivation-learning">Cravings &amp; learning (Ch. 23–24)</h2>
+  <div class="scroll-x"><table class="tight">
+    <tr><td><strong>Craving map</strong></td><td>Cue reactivity = drug − neutral. VS wanting · DS habit · amygdala cue meaning · insula body · ACC salience · vmPFC value · dlPFC control. Insula: fMRI correlates; lesion → quit (necessary)</td></tr>
+    <tr><td><strong>4 theories</strong></td><td>Incentive sensitisation (wanting &gt; liking; DA → VS) · escaping distress (extended amygdala) · habit (→ dorsal striatum) · weakened PFC control. Craving constructed from body + situation</td></tr>
+    <tr><td><strong>Expectation</strong></td><td>Flight attendants: craving ↑ toward landing even on short flights → expected access, not just deprivation. Told can't smoke → little cue activation. TMS to DLPFC removes availability boost</td></tr>
+    <tr><td><strong>Measurement</strong></td><td>Wording (desire 43% vs craving 25%) · relative vs absolute (POMP: (2.1−1)/(10−1) = 12%) · peak-provoked = 12 h deprivation + real cigarette · empathy gap: cold underestimates strength, hot overestimates duration</td></tr>
+    <tr><td><strong>Learning</strong></td><td>Behaviourist (reinforced S–R) vs constructivist (build models) · inverse model (goal → command) vs forward model (command → predicted outcome) · dopamine RPE: juice → cue; omission → dip · LTP: AMPA (Na⁺) + NMDA (glutamate + depolarisation removes Mg²⁺ → Ca²⁺) → more AMPA</td></tr>
   </table></div>
 
 </main>

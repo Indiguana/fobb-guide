@@ -39,11 +39,27 @@ const CHAPTERS = [
   { slug: "neuroai",             n: "14",  title: "Encoding, decoding & CNNs" },
 
   { group: "Part VI — Hearing" },
-  { slug: "hearing-sound",       n: "15",  title: "Hearing & sound" },
+  { slug: "hearing-sound",       n: "15",  title: "Hearing, speech & language" },
+
+  { group: "Part VII — Touch & action" },
+  { slug: "touch-proprioception", n: "16", title: "Touch & proprioception" },
+  { slug: "action",              n: "17",  title: "Action: the rules" },
+  { slug: "motor-system",        n: "18",  title: "Motor system & BMIs" },
+  { slug: "neuroplasticity",     n: "19",  title: "Neuroplasticity" },
+
+  { group: "Part VIII — Attention, control & consciousness" },
+  { slug: "attention",           n: "20",  title: "Attention" },
+  { slug: "cognitive-control",   n: "21",  title: "Cognitive control" },
+  { slug: "consciousness",       n: "22",  title: "Consciousness" },
+
+  { group: "Part IX — Motivation & learning" },
+  { slug: "cravings",            n: "23",  title: "Cravings" },
+  { slug: "learning",            n: "24",  title: "Learning" },
 
   { group: "Reference" },
+  { slug: "final-practice",      n: "",    title: "Final exam practice" },
   { slug: "practice",            n: "",    title: "Midterm practice" },
-  { slug: "cheatsheet",          n: "",    title: "One-page cheat sheet" },
+  { slug: "cheatsheet",          n: "",    title: "Whole-course cheat sheet" },
 ];
 
 const PAGES = CHAPTERS.filter(c => c.slug);

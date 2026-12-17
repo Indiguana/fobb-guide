@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch &amp; proprioception · FoBB Field Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="touch-proprioception">
+<main>
+
+  <div class="eyebrow">Part VII · Touch &amp; action</div>
+  <h1>Touch &amp; proprioception</h1>
+  <p class="subtitle">You cannot tickle yourself for the same reason the hollow mask looks convex: what you
+  feel is the input <em>combined with a prediction</em>. This chapter follows touch from the skin to S1, and
+  says what breaks at every stop.</p>
+
+  <div data-toc></div>
+
+  <div class="box key">
+    <span class="label">Essentials</span>
+    <ul>
+      <li><strong>Touch</strong> — perception of physical contact with surfaces or objects.
+        <strong>Proprioception</strong> — perception of body position (muscle length and force).</li>
+      <li><strong>Rule (algorithmic level):</strong> Perception = Sensory input &times; Predictions (Bayes' rule).
+        A <strong>feedforward model</strong> predicts the sensory outcome of your own movement; a
+        <strong>comparator</strong> subtracts it, so expected input is suppressed and only the
+        <em>prediction error</em> stands out.</li>
+      <li>Demos: <strong>can't tickle yourself</strong> (prediction cancels the touch),
+        <strong>cutaneous rabbit</strong> (expected motion moves where you feel taps),
+        <strong>size–weight illusion</strong> (the bigger box feels lighter), <strong>Pinocchio illusion</strong>
+        (vibrated muscle + touching nose = nose "grows").</li>
+      <li><strong>Four skin mechanoreceptors:</strong> light touch, pressure, stretch, vibration.
+        <strong>Two proprioceptors:</strong> muscle spindle (length), Golgi tendon organ (tension/force).</li>
+      <li><strong>Pathway:</strong> receptor &rarr; heavily myelinated, fast peripheral afferent &rarr; dorsal root
+        &rarr; spinal cord &rarr; brainstem (crosses) &rarr; thalamus &rarr; <strong>S1</strong>, which is
+        somatotopic (the <strong>homunculus</strong>).</li>
+      <li><strong>Dermatome</strong> — skin area served by one spinal nerve. The map of numb skin tells you
+        which spinal level is damaged.</li>
+      <li><strong>Sensory ataxia</strong> — under/overshooting from lost <em>proprioception</em>. Compare
+        <strong>optic ataxia</strong> (dorsal-stream damage: can't reach to what you see) and
+        <strong>cerebellar ataxia</strong> (lost <em>prediction</em>).</li>
+      <li><strong>Restoring touch:</strong> peripheral nerve stimulation, spinal cord stimulation, S1
+        (brain) stimulation — one technology per level of the pathway.</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <span class="label">Numbering</span>
+    <p style="margin-bottom:0">The slide file is <em>L14_TouchProp_18Oct2026</em>, but the final study guide calls
+    this <strong>Lecture 13: Touch and Proprioception</strong>. Same lecture. This guide uses the study-guide numbers
+    throughout, because that is what the exam is written against. The deck also opens with the end of the language
+    lecture (Whorf, the language network) — that material lives in
+    <a href="hearing-sound.html#language">Ch. 15 §6</a>.</p>
+  </div>
+
+  <h2 id="why">1. Why have touch and proprioception at all?</h2>
+
+  <p>Close your eyes, put a hand in a bag, and find the empty wine bottle among the full ones. You did that with
+  touch and proprioception alone — the weight in your fingers, the slosh, the shape under your palm. Vision is bad
+  at exactly these questions: is this surface sanded smooth yet? Is this glass fragile or is that a dense metal
+  weight? The lecture names three jobs:</p>
+  <ul>
+    <li><strong>Texture and material discrimination</strong> — whether a surface is sanded (vision struggles).</li>
+    <li><strong>Object discrimination</strong> — the bag demo, "hand me the empty wine bottle".</li>
+    <li><strong>Manual dexterity</strong> — gripping a fragile glass versus a heavy metal object with the right
+      force. <strong>Finger anaesthesia impairs dexterity</strong>: numb the fingertips and people crush or drop
+      things even though their muscles work perfectly.</li>
+  </ul>
+
+  <div class="scroll-x"><table>
+    <thead><tr><th>Marr level</th><th>Touch &amp; proprioception</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Computational</strong> (why)</td><td>Discriminate texture, material and objects; control dexterous
+        manipulation; know where your body is</td></tr>
+      <tr><td><strong>Algorithmic</strong> (rules)</td><td>Perception = sensory input &times; prediction; feedforward model +
+        comparator; actions chosen to maximise task-relevant input</td></tr>
+      <tr><td><strong>Implementation</strong> (hardware)</td><td>Mechanoreceptors and proprioceptors &rarr; fast myelinated
+        afferents &rarr; spinal cord &rarr; brainstem &rarr; thalamus &rarr; S1</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box example">
+    <span class="label">From Lecture 1 — the eyes-closed finger demo</span>
+    <p style="margin-bottom:0">Close your eyes, hold one arm out at an odd angle, and touch its index finger with the
+    other hand. You can, first try. Nothing visual told you where the finger was. That is
+    <strong>proprioception</strong>: muscle spindles report each muscle's length and Golgi tendon organs report its
+    tension, and the brain turns those into a body position. Lecture 13's <strong>position-matching</strong> demo
+    (match one arm's position with the other, eyes shut) tests the same sense.</p>
+  </div>
+
+  <h2 id="prediction">2. The rule: perception = input &times; prediction</h2>
+
+  <p>The idea of this whole half of the course is one equation, and you have met it before — in
+  <a href="hearing-sound.html#algorithm">hearing</a> (source &times; environment) and
+  <a href="colour-pathways.html">colour</a> (illumination &times; reflectance):</p>
+
+  <p class="center"><strong>Perception = Sensory input &times; Predictions</strong> &nbsp;(Bayes' rule)</p>
+
+  <p>Read it as: the brain never takes the input at face value; it weighs the input against what it expected. The
+  lecture's visual warm-up is the <strong>hollow-face illusion</strong>: a concave mask looks convex because the
+  prediction "faces stick out" overrides the concave input. Touch works the same way.</p>
+
+  <div class="grid2">
+    <div class="box example"><span class="label">Cutaneous rabbit</span>
+      <p style="margin-bottom:0">Quick taps at the wrist, then the elbow, feel like a little animal hopping up the arm —
+      taps are felt <em>between</em> places that were never touched. <strong>Predictions of sequential motion modulate
+      the perceived location of touch.</strong> The brain assumes a smoothly moving object and puts the taps where
+      that object would have been.</p></div>
+    <div class="box example"><span class="label">Size–weight illusion</span>
+      <p style="margin-bottom:0">Two boxes of equal weight, one large and one small. Vision predicts the large box is
+      heavier, so you lift it with too much force — it shoots up and <strong>feels light</strong>. You lift the small one
+      too gently, and it <strong>feels heavy</strong>. The percept is the mismatch between the predicted force and what
+      happened.</p></div>
+    <div class="box example"><span class="label">You can't tickle yourself</span>
+      <p style="margin-bottom:0">When you move your own fingers, the brain already knows what they will feel like.
+      <strong>Predictions suppress expected sensory consequences</strong>, highlighting unexpected inputs. Someone else's
+      fingers are unpredictable, so they tickle.</p></div>
+    <div class="box example"><span class="label">Pinocchio illusion <span class="pill">not in posted slides</span></span>
+      <p style="margin-bottom:0">Vibrate the biceps tendon and its muscle spindles fire as if the biceps were being
+      stretched — so the arm feels like it is extending, though it is still. Now hold your nose with that hand. The
+      brain has two facts: "my hand is moving away" and "my hand is touching my nose". To make them agree, it concludes
+      the nose is <em>getting longer</em>. Proprioception and touch are fused into one body model, and the model bends
+      to stay consistent.</p></div>
+  </div>
+
+  <h3 id="feedforward">The feedforward algorithm</h3>
+
+  <p>The lecture draws the mechanism as a loop. A motor command goes to the muscles; a copy goes to a
+  <strong>feedforward model</strong> that predicts the sensory outcome. A <strong>comparator</strong> subtracts the
+  prediction from the actual feedback. What is left — the <strong>sensory prediction error</strong> — is what you
+  notice, and it is what "ticklish" feels like. The lecture's last line on this slide matters: <em>this feedforward
+  algorithm is pervasive across all sensory modalities</em>, and you will meet it again in
+  <a href="action.html">action</a>.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 1 · The comparator, and why a delay makes you ticklish again</div>
+    <canvas id="tkCanvas" style="width:100%;display:block" aria-label="Predicted and actual tactile signals with the prediction error shaded"></canvas>
+    <div class="controls">
+      <label><input type="radio" name="tkWho" value="self" checked> I move the tickler</label>
+      <label><input type="radio" name="tkWho" value="other"> Someone else moves it</label>
+      <label>Robot delay
+        <input type="range" id="tkDelay" min="0" max="300" step="10" value="0" data-out="tkDv" data-fmt="int">
+        <span class="val" id="tkDv"></span>&nbsp;ms</label>
+    </div>
+    <div class="out" id="tkOut"></div>
+    <div class="caption">The stroke on your palm (teal, actual feedback) is compared with what your feedforward model
+    predicted (orange dashed). Shaded pink is the prediction error — the part you feel as ticklish. The readout is the
+    error's size relative to being tickled by someone else (no prediction at all, so the whole signal is error). What
+    to notice: with your own hand and no delay the error is 0%; delay the robot by 100 ms and it is 35%, by 200 ms 66%,
+    by 300 ms 93% — the prediction and the touch drift apart and the error climbs toward the external-tickle level. That is the experiment that
+    answers the lecture's think-pair-share (worked in §7).</div>
+  </div>
+
+  <h2 id="receptors">3. The receptors</h2>
+
+  <h3>Four skin mechanoreceptors</h3>
+  <p>The slides label the four skin receptor types by what they respond to. The names in brackets are the standard
+  anatomical names, which you may see in other sources; the exam is written in the slides' terms.</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Responds to</th><th>Standard name</th><th>What it contributes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Light touch</strong></td><td>Meissner corpuscle</td><td>Light stroking, flutter, slip of an object in your grip</td></tr>
+      <tr><td><strong>Pressure</strong></td><td>Merkel disc</td><td>Sustained pressure, fine spatial detail — edges, shapes, Braille dots</td></tr>
+      <tr><td><strong>Stretch</strong></td><td>Ruffini ending</td><td>Skin stretch — finger and hand posture, object pulling in the hand</td></tr>
+      <tr><td><strong>Vibration</strong></td><td>Pacinian corpuscle</td><td>High-frequency vibration — texture felt through a tool, a phone buzzing</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box intuition">
+    <span class="label">Touch is active</span>
+    <p style="margin-bottom:0">The lecture's texture-and-hardness demo: to judge texture you <em>slide</em> your
+    finger sideways; to judge hardness you <em>press</em>. Nobody teaches you that. <strong>Actions are made to
+    maximise task-relevant sensory input</strong> — sliding drives the vibration and light-touch receptors that code
+    texture, pressing drives the pressure receptors that code compliance. Touch is something you <em>do</em>, not
+    something that happens to you.</p>
+  </div>
+
+  <h3 id="two-point">Density and two-point discrimination</h3>
+  <p>Receptors are not spread evenly. Fingertips and lips are packed; the back and calf are sparse. The
+  <strong>two-point discrimination</strong> demo (how far apart must two touches be before you feel two?) measures
+  it: <strong>higher density = better discrimination</strong>. Why density matters is a question about receptive
+  fields, and you can see it directly below.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 2 · Two touches, one population of receptors</div>
+    <canvas id="tpCanvas" style="width:100%;display:block" aria-label="Receptor population response to two touches"></canvas>
+    <div class="controls">
+      <label>Body site
+        <select id="tpSite">
+          <option value="2">fingertip (dense)</option>
+          <option value="5">lip</option>
+          <option value="10">palm</option>
+          <option value="38">forearm</option>
+          <option value="45">back (sparse)</option>
+        </select></label>
+      <label>Separation
+        <input type="range" id="tpSep" min="1" max="70" step="1" value="12" data-out="tpSv" data-fmt="int">
+        <span class="val" id="tpSv"></span>&nbsp;mm</label>
+    </div>
+    <div class="out" id="tpOut"></div>
+    <div class="caption">Schematic model. Each grey bump is one receptor's receptive field; at sparse sites the
+    receptors are far apart <em>and</em> each one covers more skin. The orange curve is the population's summed
+    response to the two touches (gold ticks). The model reports "two" only when the curve dips by at least 10%
+    between the peaks. Spacings are set so the thresholds land near textbook values (fingertip about 2 mm, back about
+    45 mm). What to notice: at the back, two touches 30 mm apart produce a single hump — the receptors cannot tell
+    them apart, so neither can you. Drag the separation up until the dip appears and compare that with the fingertip.</div>
+  </div>
+
+  <h3>Two proprioceptors</h3>
+  <div class="grid2">
+    <div class="box defn"><span class="label">Muscle spindle</span>
+      <p style="margin-bottom:0">Located <strong>in the muscle</strong>; detects changes in muscle <strong>length</strong>.
+      Vibrating it fakes a stretch — the basis of the Pinocchio illusion.</p></div>
+    <div class="box defn"><span class="label">Golgi tendon organ</span>
+      <p style="margin-bottom:0">Located <strong>in the tendon</strong>, between muscle and bone/joint; detects changes in
+      muscle <strong>tension / force</strong>.</p></div>
+  </div>
+
+  <h2 id="pathway">4. The pathway, and what breaks at each stop</h2>
+
+  <div class="viz">
+    <div class="viz-title">Figure 3 · Skin to S1 (reconstruction)</div>
+    <svg viewBox="0 0 700 300" role="img" aria-label="Pathway from receptor through dorsal root ganglion, spinal cord, brainstem crossing, thalamus, to S1">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="10" y="200" width="100" height="50" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="60" y="221" fill="var(--ink)">receptor</text><text x="60" y="237" fill="var(--ink-mute)" font-size="10">skin / muscle</text>
+        <rect x="140" y="200" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="195" y="221" fill="var(--ink)">peripheral afferent</text><text x="195" y="237" fill="var(--ink-mute)" font-size="10">cell body in DRG</text>
+        <rect x="280" y="200" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="335" y="221" fill="var(--ink)">spinal cord</text><text x="335" y="237" fill="var(--ink-mute)" font-size="10">ascends same side</text>
+        <rect x="420" y="120" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--accent-2)" stroke-width="1.6"/>
+        <text x="475" y="141" fill="var(--ink)">brainstem</text><text x="475" y="157" fill="var(--ink-mute)" font-size="10">medulla · crosses</text>
+        <rect x="420" y="30" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/>
+        <text x="475" y="51" fill="var(--ink)">thalamus</text><text x="475" y="67" fill="var(--ink-mute)" font-size="10">relay</text>
+        <rect x="570" y="30" width="110" height="50" rx="8" fill="var(--panel)" stroke="var(--accent-3)" stroke-width="1.6"/>
+        <text x="625" y="51" fill="var(--ink)">S1</text><text x="625" y="67" fill="var(--ink-mute)" font-size="10">somatotopic</text>
+      </g>
+      <g stroke="var(--ink-mute)" stroke-width="1.6" fill="none">
+        <path d="M110 225 H138"/><path d="M250 225 H278"/><path d="M335 198 C335 160 380 145 418 145"/>
+        <path d="M475 118 V82"/><path d="M532 55 H568"/>
+      </g>
+      <g font-size="10.5" fill="var(--ink-soft)">
+        <text x="20" y="280">PIEZO2 loss</text>
+        <text x="140" y="280">neuropathy · Guillain–Barré</text>
+        <text x="282" y="280">herniated disc · SCI</text>
+        <text x="560" y="110">stroke · MS</text>
+      </g>
+      <g fill="var(--rose)"><circle cx="14" cy="276" r="3"/><circle cx="134" cy="276" r="3"/><circle cx="276" cy="276" r="3"/><circle cx="554" cy="106" r="3"/></g>
+    </svg>
+    <div class="caption">Reconstruction — the slide image did not survive extraction, and the slides colour the
+    three relay neurons blue, green and yellow; here boxes are coloured by stage instead. First-order neurons (orange
+    outline) run from receptor to brainstem, second-order (teal) cross to the other side and climb to the thalamus,
+    third-order (violet) project to S1. Pink dots mark where the lecture's example lesions strike. What to notice:
+    the crossing happens in the brainstem, so the <em>left</em> body ends up in the <em>right</em> S1 — but a spinal
+    lesion below the crossing produces loss on the <em>same</em> side.</div>
+  </div>
+
+  <h3>Why touch is fast and pain is slow</h3>
+  <p>The slides compare axons by diameter and myelin. Thicker, more heavily myelinated axons conduct faster
+  (recall <a href="neurons-synapses.html">saltatory conduction</a>):</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Signal</th><th>Axon</th><th>Speed</th><th>Time to travel 1 m</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Touch &amp; proprioception</strong> (fast)</td><td>Widest, heavily myelinated</td><td>tens of m/s (about 60 m/s is typical)</td><td>about 17 ms</td></tr>
+      <tr><td><strong>Vision</strong> — optic nerve</td><td>Medium, 2–7 &micro;m</td><td>15–30 m/s</td><td>33–67 ms</td></tr>
+      <tr><td><strong>Pain</strong> (slow)</td><td>Thinnest, little or no myelin</td><td>around 1 m/s</td><td>about 1 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tiny muted">Optic-nerve values are from the slides; touch and pain speeds are typical textbook values
+  (the slides give only "fast" and "slow"). Times computed as 1 m &divide; speed. The ordering is what the study guide
+  tests: touch/proprioception fast (wide axons), vision medium, pain slow (thin axons). It is why you feel a stubbed
+  toe's contact a beat before the throb of pain.</p>
+
+  <h3 id="dermatomes">Dermatomes</h3>
+  <p>Each spinal nerve carries touch from one band of skin — a <strong>dermatome</strong>, the area innervated by the same
+  spinal nerve fibre. The bands stack from the back of the head down to the feet (arms and legs are stretched-out
+  bands). Clinically this is a map in reverse: if a patient is numb from the nipples down, the damage is at the
+  spinal level serving that band, and everything below it is cut off too, because the signals from lower dermatomes
+  have to pass through the damaged segment to reach the brain.</p>
+
+  <h3 id="lesions">Lesions at each level</h3>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Level</th><th>Example</th><th>What goes wrong</th></tr></thead>
+    <tbody>
+      <tr><td>Mechanoreceptor</td><td>Genetic disorder inactivating <strong>PIEZO2</strong> (the ion channel that turns
+        skin/muscle deformation into a signal)</td><td>Loss of light touch and proprioception from birth</td></tr>
+      <tr><td>Peripheral afferent</td><td><strong>Atherosclerosis</strong> — hardened arteries starve peripheral nerves
+        (ischaemia), causing neuropathy, sometimes amputation</td><td>Numbness, usually feet first</td></tr>
+      <tr><td>Peripheral afferent</td><td><strong>Guillain–Barré</strong> — autoimmune attack on the <em>myelin</em> of
+        touch and proprioceptive nerves</td><td>Slowed or blocked conduction &rarr; <strong>sensory ataxia</strong></td></tr>
+      <tr><td>Spinal cord</td><td><strong>Herniated disc</strong> — disc material protrudes and compresses a spinal
+        nerve</td><td>Loss/pain in that nerve's dermatome</td></tr>
+      <tr><td>Spinal cord</td><td><strong>Spinal cord injury</strong> — impairs signals between brain and periphery</td>
+        <td>Loss below the injured level</td></tr>
+      <tr><td>S1</td><td><strong>Stroke</strong> (atherosclerosis &rarr; ischaemic or haemorrhagic) or
+        <strong>multiple sclerosis</strong> (immune attack on CNS myelin)</td><td>Loss on the opposite side of the body, in
+        the body parts that patch of S1 represents</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box warn">
+    <span class="label">Common mistake — the two myelin diseases</span>
+    <p style="margin-bottom:0"><strong>Guillain–Barré</strong> attacks myelin in the <em>peripheral</em> nervous system
+    (made by Schwann cells). <strong>Multiple sclerosis</strong> attacks myelin in the <em>central</em> nervous system
+    (made by oligodendrocytes). The lecture places them at different levels of the pathway for exactly that reason —
+    and the midterm-era <a href="neurons-synapses.html">cell-type</a> question ("which cells make myelin in each?") is
+    the same distinction.</p>
+  </div>
+
+  <h3 id="ataxias">Three ataxias — one symptom, three causes</h3>
+  <p>The lecture asks: a Guillain–Barré patient still has vision — so why is their coordination so poor? Vision is
+  slow (the delays are on <a href="action.html#delays">the action page</a>), it can only watch one place at a time, and it
+  says nothing about muscle force or joint angle when the limb is out of view. Proprioception does all of that, fast
+  and everywhere at once. Without it, every movement has to be steered by the eyes, too late.</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th></th><th>Sensory ataxia</th><th>Optic ataxia</th><th>Cerebellar ataxia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>What's lost</strong></td><td>Proprioceptive <em>input</em></td><td>Visual guidance of action
+        (dorsal "where/how" stream)</td><td>Sensory <em>prediction</em> (the feedforward model)</td></tr>
+      <tr><td><strong>Damage</strong></td><td>Peripheral afferents / dorsal columns (e.g. Guillain–Barré)</td><td>Posterior
+        parietal cortex</td><td>Cerebellum</td></tr>
+      <tr><td><strong>Symptom</strong></td><td>Under/overshoot; much worse with eyes closed</td><td>Misreaches to
+        objects they can see and recognise</td><td>Under/overshoot, tremor at the end of a reach; relies on slow
+        feedback</td></tr>
+      <tr><td><strong>Does vision help?</strong></td><td>Yes — it partly substitutes</td><td>No — vision is the broken
+        link</td><td>Only slowly, because feedback arrives late</td></tr>
+      <tr><td><strong>Where in this guide</strong></td><td>here</td><td><a href="colour-pathways.html">Ch. 13</a></td><td><a href="neurodegeneration.html">Ch. 7</a>, <a href="motor-system.html#cerebellum">Ch. 18</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="s1">5. S1 and the homunculus</h2>
+  <p>Wilder Penfield (1937) stimulated the cortex of awake patients during epilepsy surgery and asked what they felt.
+  Stimulating a strip just behind the central sulcus — the <strong>primary somatosensory cortex (S1)</strong>,
+  postcentral gyrus, parietal lobe — produced touch on specific body parts, laid out in order. S1 has a
+  <strong>somatotopy</strong>: a topographical representation of the body. The <strong>homunculus</strong> is the body
+  redrawn with each part scaled by how much cortex it gets.</p>
+
+  <div class="viz">
+    <div class="viz-title">Figure 4 · How much S1 each body part gets (schematic)</div>
+    <svg viewBox="0 0 660 250" role="img" aria-label="Bar chart: hands, lips and face get far more cortex than trunk and legs">
+      <g id="homBars"></g>
+    </svg>
+    <div class="caption">Schematic ranks only, not measured areas — drawn from the classic homunculus, in which hand,
+    lips, tongue and face dwarf the trunk and legs. What to notice: the order on the cortex runs toes &rarr; leg &rarr;
+    trunk &rarr; arm &rarr; hand &rarr; face &rarr; lips &rarr; tongue from the top of the head down the side, and the
+    big bars are the same sites that won Figure 2's two-point test. Dense receptors need a lot of cortex to read them
+    out — this is <em>cortical magnification</em>, exactly as the fovea gets most of V1.</div>
+  </div>
+
+  <h2 id="restore">6. Restoring touch — one technology per level</h2>
+  <p>Every restoration technique in the lecture plugs into the pathway somewhere above the break:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Technology</th><th>Where it enters</th><th>Who it can help</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Peripheral stimulation</strong></td><td>Electrodes on the residual nerves of an amputated limb; sensors on
+        a prosthetic hand drive them</td><td>Amputees — the nerve and everything above it is intact</td></tr>
+      <tr><td><strong>Spinal cord stimulation</strong></td><td>Electrodes over the spinal cord / dorsal roots</td><td>People whose
+        peripheral nerve is gone or damaged but whose cord still connects to the brain</td></tr>
+      <tr><td><strong>Brain (S1) stimulation</strong> — invasive</td><td>Microelectrodes in S1 deliver small currents, felt
+        as touch on the body part that patch represents (Penfield's discovery, made useful)</td><td>Spinal cord injury —
+        nothing below the brain is usable</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box intuition">
+    <span class="label">Why S1 stimulation works at all</span>
+    <p style="margin-bottom:0">Because the homunculus is <em>stable</em>. Even years after a spinal cord injury, the hand
+    area of S1 still means "hand" (see <a href="neuroplasticity.html">Ch. 19</a> on limited adult plasticity), so
+    stimulating it is felt on the hand. Limited plasticity, an obstacle in recovery, is an asset for neural
+    prosthetics.</p>
+  </div>
+
+  <h2 id="problems">7. Problems</h2>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Design the tickling experiment</div>
+    <div class="g-body"><p>The lecture's think-pair-share: <em>why can't you tickle yourself, and how would you test it in
+    the lab?</em> Give a hypothesis, an experimental manipulation that would distinguish it from "self-touch is just
+    weaker", and the predicted result.</p></div>
+    <details class="step"><summary>Step 1 — What is actually being asked?</summary><div><p>A causal test. "Self-touch is
+    predicted and cancelled" and "self-touch is softer" both explain the everyday fact. You need a manipulation that keeps
+    the touch physically identical while varying only how well it can be predicted.</p></div></details>
+    <details class="step"><summary>Step 2 — The manipulation</summary><div><p>Put a robot between the hand and the palm.
+    The participant moves a handle with their left hand; the robot copies the movement onto their right palm with a soft
+    foam tip. Now the experimenter can (a) insert a <strong>delay</strong> of 0–300 ms, or (b) <strong>rotate</strong> the
+    direction of the stroke relative to the handle. The touch itself is the same robot, same force, in every condition.</p></div></details>
+    <details class="step"><summary>Step 3 — Predictions</summary><div><p>If prediction cancels self-touch, then with no delay
+    the touch is fully predicted and not ticklish. As delay or rotation grows, the forward model's prediction stops matching
+    the touch, the prediction error grows, and ticklishness ratings should <em>rise</em> — toward the level when the
+    experimenter drives the robot. If self-touch were just weaker, delay should make no difference.</p></div></details>
+    <details class="step"><summary>Answer &amp; the takeaway</summary><div><p>This is the classic robot-tickling result
+    (Blakemore, Wolpert &amp; Frith): ratings rose with delay and with rotation. It is Figure 1 run on people. The skill
+    tested is designing a control that holds the stimulus constant and manipulates one variable — the predictability.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Localise the lesion</div>
+    <div class="g-body"><p>Three patients. (A) Numb in one band of skin running down the back of the left leg, with shooting
+    pain, after lifting a heavy box. (B) Can't feel touch on the right hand and right side of the face; legs fine. (C) Lost
+    touch and position sense in both feet, then legs, over two weeks; reflexes gone; walks unsteadily, worse in the dark.
+    Where is the problem in each?</p></div>
+    <details class="step"><summary>Step 1 — What is the shape of each loss?</summary><div><p>A: one dermatome, one side. B: a
+    body-part cluster on one side (hand + face are neighbours on the homunculus). C: symmetric, from the longest nerves
+    inward, fast onset.</p></div></details>
+    <details class="step"><summary>Step 2 — Match shapes to levels</summary><div><p>A single-dermatome loss means a single
+    spinal nerve root. Hand + face together means cortex, where they sit side by side in S1 — and right body means
+    <em>left</em> S1. Longest-nerves-first, symmetric, rapid, with lost reflexes, is a peripheral myelin problem.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>A: <strong>herniated disc</strong> compressing a lumbar/sacral nerve
+    root. B: <strong>left S1</strong> lesion, e.g. a stroke in the middle cerebral artery territory. C: <strong>Guillain–Barré</strong>
+    (peripheral demyelination) with <strong>sensory ataxia</strong> — worse in the dark because vision was partly standing in for
+    lost proprioception. The skill tested: the pattern of loss <em>is</em> the localisation.</p></div></details>
+  </div>
+
+  <div class="guided">
+    <div class="g-head"><span class="tag">Try it</span>Predict the size–weight illusion</div>
+    <div class="g-body"><p>A golf ball and a ping-pong ball are secretly weighted to be identical. Which feels heavier, and
+    what would happen to the illusion if the participant lifted them with eyes closed and no idea which was which?</p></div>
+    <details class="step"><summary>Step 1 — What is the prediction?</summary><div><p>Size and material set expected weight. The
+    ping-pong ball is "supposed to" be featherlight, so the motor system plans a tiny force.</p></div></details>
+    <details class="step"><summary>Answer</summary><div><p>The <strong>ping-pong ball feels heavier</strong>: it was lifted with
+    too little force, and the shortfall reads as weight. Eyes closed and no knowledge removes the prediction, so both balls
+    get the same planned force and should feel the same — the illusion should vanish. This is the equation working
+    backwards: change the prediction term, change the percept, with identical input.</p></div></details>
+  </div>
+
+  <h2 id="check">8. Check yourself</h2>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">You can't tickle yourself because…</div>
+    <button class="opt">your own fingers press more softly than someone else's</button>
+    <button class="opt">S1 doesn't respond to self-generated touch</button>
+    <button class="opt">a feedforward model predicts the touch and the comparator cancels the expected part</button>
+    <button class="opt">the touch receptors adapt before the touch arrives</button>
+    <div class="why"><strong>Why:</strong> the robot experiment holds force constant and still finds that ticklishness rises
+    with delay — so it is the prediction, not the softness. S1 does respond to self-touch, just less; it is the prediction
+    error that is reduced.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">A Golgi tendon organ signals…</div>
+    <button class="opt">muscle length</button>
+    <button class="opt">muscle tension / force</button>
+    <button class="opt">skin vibration</button>
+    <button class="opt">joint temperature</button>
+    <div class="why"><strong>Why:</strong> spindle = length (it lives in the muscle, stretched with it); tendon organ =
+    tension (it lives in the tendon, pulled when the muscle contracts). Swapping them is the most common error.</div>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="q">A patient misreaches for a cup they can see clearly and name, but reaches accurately for their own nose with
+    eyes closed. Which ataxia?</div>
+    <button class="opt">Sensory ataxia</button>
+    <button class="opt">Cerebellar ataxia</button>
+    <button class="opt">Huntington's chorea</button>
+    <button class="opt">Optic ataxia</button>
+    <div class="why"><strong>Why:</strong> proprioceptive reaching (nose, eyes closed) is fine, so it isn't sensory ataxia, and
+    the problem is specific to visual targets — the visuomotor dorsal stream. Cerebellar ataxia would also spoil the
+    nose-touch.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">Two-point discrimination is better on the fingertip than the back mainly because the fingertip has…</div>
+    <button class="opt">more receptors with smaller receptive fields, and more S1 territory to read them</button>
+    <button class="opt">thicker skin</button>
+    <button class="opt">faster pain fibres</button>
+    <button class="opt">more Golgi tendon organs</button>
+    <div class="why"><strong>Why:</strong> density sets resolution (Figure 2), and S1 magnifies dense regions (Figure 4).
+    Pain fibres and tendon organs have nothing to do with resolving two touches.</div>
+  </div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("shellready", () => {
+  function setup(cv, H) {
+    const W = cv.clientWidth || 600; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + "px";
+    const c = cv.getContext("2d"); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    return { c, W, H };
+  }
+
+  // ---------- Figure 1: comparator / tickle ----------
+  const tk = document.getElementById("tkCanvas"), tkD = document.getElementById("tkDelay"), tkOut = document.getElementById("tkOut");
+  const stroke = t => Math.exp(-((t - 0.5) ** 2) / (2 * 0.2 * 0.2)); // one smooth stroke across the palm, seconds
+  function drawTk() {
+    const { c, W, H } = setup(tk, 230);
+    const who = document.querySelector('input[name="tkWho"]:checked').value, d = +tkD.value / 1000;
+    const T = 1.2, N = 480, X = t => 40 + t / T * (W - 60), Y = v => 170 - v * 130;
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), tea = SG.css("--accent-2"), rose = SG.css("--rose");
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(40, 170); c.lineTo(W - 20, 170); c.stroke();
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("time →", W - 70, 190);
+    let errSq = 0, extSq = 0;
+    const act = t => stroke(t - d), pred = t => who === "self" ? stroke(t) : 0;
+    c.fillStyle = rose; c.globalAlpha = 0.35;
+    for (let i = 0; i < N; i++) {
+      const t = i / N * T, a = act(t), p = pred(t);
+      errSq += (a - p) ** 2; extSq += a ** 2;
+      c.fillRect(X(t), Math.min(Y(a), Y(p)), (W - 60) / N + 0.5, Math.abs(Y(a) - Y(p)));
+    }
+    c.globalAlpha = 1;
+    const line = (f, col, dash) => { c.strokeStyle = col; c.lineWidth = 2.5; c.setLineDash(dash); c.beginPath();
+      for (let i = 0; i <= N; i++) { const t = i / N * T; i ? c.lineTo(X(t), Y(f(t))) : c.moveTo(X(t), Y(f(t))); } c.stroke(); c.setLineDash([]); };
+    line(act, tea, []);
+    if (who === "self") line(pred, acc, [6, 4]);
+    c.fillStyle = tea; c.fillText("actual touch", 46, 24);
+    if (who === "self") { c.fillStyle = acc; c.fillText("predicted (feedforward)", 150, 24); }
+    const rel = Math.sqrt(errSq / extSq);
+    tkOut.textContent = who === "other"
+      ? "No motor command, no prediction: the whole touch is prediction error → fully ticklish (100%)."
+      : `Prediction error = ${(Math.min(rel, 1) * 100).toFixed(0)}% of an external tickle` + (rel < 0.05 ? " → not ticklish" : rel < 0.5 ? " → somewhat ticklish" : " → approaching someone else's tickle");
+  }
+  document.querySelectorAll('input[name="tkWho"]').forEach(r => r.addEventListener("change", drawTk));
+  tkD.addEventListener("input", drawTk);
+
+  // ---------- Figure 2: two-point discrimination ----------
+  const tp = document.getElementById("tpCanvas"), tpSite = document.getElementById("tpSite"), tpSep = document.getElementById("tpSep"), tpOut = document.getElementById("tpOut");
+  function popResponse(x, sigma, sep) { // summed RF-weighted drive at skin position x (mm)
+    const g = u => Math.exp(-(u * u) / (2 * sigma * sigma));
+    return g(x + sep / 2) + g(x - sep / 2);
+  }
+  function drawTp() {
+    const { c, W, H } = setup(tp, 220);
+    const thr = +tpSite.value, sigma = thr / 2.45, sep = +tpSep.value; // sigma chosen so 10% dip appears near thr
+    const span = 80, X = x => W / 2 + x / span * (W - 40), base = 170;
+    const ink = SG.css("--ink-mute"), acc = SG.css("--accent"), gold = SG.css("--gold"), soft = SG.css("--line-2");
+    // receptors: one per sigma of skin, each with RF width sigma
+    c.strokeStyle = soft; c.lineWidth = 1;
+    for (let r = -span / 2; r <= span / 2; r += sigma) {
+      c.beginPath();
+      for (let x = r - 3 * sigma; x <= r + 3 * sigma; x += sigma / 10) { const y = base - 25 * Math.exp(-((x - r) ** 2) / (2 * sigma * sigma)); x === r - 3 * sigma ? c.moveTo(X(x), y) : c.lineTo(X(x), y); }
+      c.stroke();
+    }
+    // population response
+    const xs = [], ys = [];
+    for (let x = -span / 2; x <= span / 2; x += 0.25) { xs.push(x); ys.push(popResponse(x, sigma, sep)); }
+    const peak = Math.max(...ys), mid = popResponse(0, sigma, sep);
+    c.strokeStyle = acc; c.lineWidth = 3; c.beginPath();
+    xs.forEach((x, i) => { const y = base - 110 * ys[i] / Math.max(peak, 1); i ? c.lineTo(X(x), y) : c.moveTo(X(x), y); }); c.stroke();
+    c.strokeStyle = gold; c.lineWidth = 3;
+    [-sep / 2, sep / 2].forEach(p => { c.beginPath(); c.moveTo(X(p), base + 4); c.lineTo(X(p), base + 18); c.stroke(); });
+    c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(20, base); c.lineTo(W - 20, base); c.stroke();
+    c.fillStyle = ink; c.font = "12px sans-serif"; c.fillText("skin position (mm) — 80 mm shown", 24, 210);
+    const dip = 1 - mid / peak;
+    tpOut.textContent = (dip >= 0.10 ? "Feels like TWO points" : "Feels like ONE point") + ` · dip between peaks = ${(Math.max(0, dip) * 100).toFixed(0)}% · receptor spacing ≈ ${sigma.toFixed(1)} mm`;
+  }
+  tpSite.addEventListener("change", drawTp); tpSep.addEventListener("input", drawTp);
+
+  // ---------- Figure 4: homunculus bars ----------
+  const parts = [["toes",1],["leg",1.2],["trunk",1],["arm",1.6],["hand",5],["thumb",3],["face",4],["lips",5],["tongue",3.5]];
+  const g = document.getElementById("homBars"), max = 5;
+  parts.forEach(([n, v], i) => {
+    const x = 30 + i * 70, h = v / max * 170;
+    g.appendChild(SG.el("rect", { x, y: 210 - h, width: 46, height: h, rx: 4, fill: v >= 3 ? "var(--accent)" : "var(--accent-2)", opacity: .8 }));
+    g.appendChild(SG.el("text", { x: x + 23, y: 230, "text-anchor": "middle", "font-size": 12, fill: "var(--ink)" }, n));
+  });
+
+  [drawTk, drawTp].forEach(f => { document.addEventListener("themechange", f); window.addEventListener("resize", f); f(); });
+});
+</script>
+</body>
+</html>
